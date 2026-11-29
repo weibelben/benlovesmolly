@@ -26,13 +26,98 @@ export const footer = {
 // The home page: a photo from src/assets/home/ with our names and the date
 // written over it, then the place. `crop` is [left, top, width, height] as
 // percentages of the photo. The date is two lines.
+// Below the place, the weekend's schedule sits over an aerial photo, also from
+// src/assets/home/. Until that's added (`aerial: null`) a blank stands in.
 export const home = {
   photo: 'Molly-Ben-Color-Film-76.jpg',
   crop: [0, 6.9, 100, 93],
   alt: 'Ben and Molly smiling side by side in a garden.',
   date: ['September', '9, 2028'],
+  invite: 'Celebrate with us on',
   place: 'Cranberry Island',
+  aerial: null,
 };
+
+// The weekend, a day at a time, for the home page. `theme` is the box colour:
+// green, blue or plum. A day with one venue shares its box with the date;
+// with more, the date gets a banner of its own and each venue its own box.
+// Addresses and notes are lists of lines, broken where the mockup breaks them.
+export const schedule = [
+  {
+    date: 'Friday September 8, 2028',
+    theme: 'green',
+    venues: [
+      {
+        name: 'Great Cranberry Island Ladies Aid',
+        address: ['191 Cranberry Road, Cranberry Island, ME 04625'],
+        events: [
+          {
+            name: 'Welcome Dinner',
+            time: '7:00 – 9:00 p.m.',
+            attire: 'Dressy Casual Attire',
+            note: [
+              'Please join us for a classic Maine lobster dinner—plus vegan options! There will be',
+              'delicious food & drinks and some amazing speeches. For guests staying off island,',
+              'please take the 6:00 p.m. Beal & Bunker ferry from Northeast Harbor to the islands.',
+              'The late boat will pick you up on the island at 9:15 p.m. and bring you back.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    date: 'Saturday September 9, 2028',
+    theme: 'blue',
+    venues: [
+      {
+        name: 'Queenie’s Garden',
+        address: ['30 Cranberry Road', 'Cranberry Island, ME 04625'],
+        events: [
+          {
+            name: 'Wedding Ceremony',
+            time: '3:30 – 4:30 p.m.',
+            attire: 'Garden Cocktail Attire',
+            note: ['Following the ceremony, we will have a', 'toast and enjoy a moment in the garden.'],
+          },
+        ],
+      },
+      {
+        name: 'Islesford Dock Restaurant',
+        address: ['1 Main Street', 'Islesford, ME 04646'],
+        events: [
+          {
+            name: 'Cocktail Hour',
+            time: '5:00 – 6:00 p.m.',
+            note: ['Arrive at The Dock to enjoy drinks', 'and hors d’oeuvres prior to dinner.'],
+          },
+          {
+            name: 'Dinner & Dancing',
+            time: '6:00 – 10:00 p.m.',
+            note: ['Boats will bring guests back to the', 'island and Northeast Harbor.'],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    date: 'Sunday September 10, 2028',
+    theme: 'plum',
+    venues: [
+      {
+        name: 'The Weibel Yard',
+        address: ['35 Cranberry Road, Cranberry Island, ME 04625'],
+        events: [
+          {
+            name: 'Send Off',
+            time: '10:30 – 1:00 p.m.',
+            note: ['Relax, eat some food, and say some goodbyes!'],
+          },
+        ],
+      },
+    ],
+  },
+];
 
 // Every RSVP button on the site points here.
 export const rsvpUrl = '/rsvp/';
