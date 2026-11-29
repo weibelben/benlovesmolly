@@ -27,7 +27,9 @@ export const footer = {
 // written over it, then the place. `crop` is [left, top, width, height] as
 // percentages of the photo. The date is two lines.
 // Below the place, the weekend's schedule sits over an aerial photo, also from
-// src/assets/home/. Until that's added (`aerial: null`) a blank stands in.
+// src/assets/home/. Until that's added (`aerial: null`) a blank stands in. It's
+// a landscape photo stood upright: `aerialTurn` is the way its top turns,
+// 'right' (clockwise) or 'left'.
 export const home = {
   photo: 'Molly-Ben-Color-Film-76.jpg',
   crop: [0, 6.9, 100, 93],
@@ -35,7 +37,8 @@ export const home = {
   date: ['September', '9, 2028'],
   invite: 'Celebrate with us on',
   place: 'Cranberry Island',
-  aerial: null,
+  aerial: 'DroneGarden.JPG',
+  aerialTurn: 'right',
 };
 
 // The weekend, a day at a time, for the home page. `theme` is the box colour:
@@ -294,8 +297,8 @@ export const story = {
     right: 'It’s where we grew up, made lifelong friendships, and fell in love.',
   },
   // The page below the big photo: a run of sections, one after another. Each has
-  // a colour (`theme`: plum, slate, mist, citron or forest) and any of, in this
-  // order:
+  // a colour (`theme`: plum, sky, citron, green, navy or tan), which also sets
+  // the colour of its photo frames, and any of, in this order:
   //   quote          lines of a quote in script, with a dotted line under it
   //   years + blurb  the heading row, years on the left and a note beside them
   //   years + story  the years with a long paragraph wrapping around them
@@ -304,13 +307,15 @@ export const story = {
   //                  photo takes two columns and two rows in the middle.
   //                  `tiles: 'square'` makes them square rather than wide.
   //   rows           rows of photos side by side, each with an optional
-  //                  caption: [bold part, the rest]. A `wide` photo is wider.
-  //   strip          five photos side by side in one frame
+  //                  caption: [bold part, the rest]. A `wide` photo is wider;
+  //                  a row of three is taller. The caption goes under the
+  //                  photos with an arrow up, or above them with `arrow: 'down'`.
+  //   strip          five photos side by side under the grid
   //   outro          paragraphs of text
   //   wave           the wavy bottom edge: the colour of the thin line under it,
   //                  and `flip` to start it high instead of low at the sides
   // A paragraph is a string, or a list of lines to break exactly there. Wrap
-  // words in **double stars** to make them bold.
+  // words in **double stars** to make them bold; a ♥ comes out as a heart.
   sections: [
     {
       theme: 'plum',
@@ -333,16 +338,16 @@ export const story = {
         { file: 'DixonGlynis.jpg', alt: 'A woman reading a book in bed with two young boys.', crop: [8.8, 3, 78.8, 78.4], grayscale: true },
       ],
       strip: [
-        { file: 'GuyverRebecca.jpg', alt: 'A woman braiding a smiling girl’s hair by a window.', crop: [15.5, 0, 72, 96] },
-        { file: 'FrankSarah.jpg', alt: 'A woman and a small child in a red hat relaxing on a rocky beach.', crop: [22.2, 0, 72, 96] },
-        { file: 'MossLauren2003.jpg', alt: 'Three young kids on a wooden deck, one holding something out to the camera.', crop: [19.9, 0, 72, 96] },
-        { file: 'WeibelDavid.jpg', alt: 'A man hugging a girl by the water.', crop: [18.7, 10.2, 64.1, 85.7] },
-        { file: 'GuyverHudsonFiggy.jpg', alt: 'Three kids standing on a path in the woods.', crop: [13, 19.2, 60.6, 80.9] },
+        { file: 'FrankSarah.jpg', alt: 'A woman and a small child in a red hat relaxing on a rocky beach.', crop: [21.72, 7.66, 73.23, 92.02] },
+        { file: 'GuyverRebecca.jpg', alt: 'A woman braiding a smiling girl’s hair by a window.', crop: [15.04, 0.47, 79.13, 99.15] },
+        { file: 'MossLauren2003.jpg', alt: 'Three young kids on a wooden deck, one holding something out to the camera.', crop: [18.38, 1.83, 76.74, 96.17] },
+        { file: 'WeibelDavid.jpg', alt: 'A man hugging a girl by the water.', crop: [15.87, 14.87, 67.47, 84.7] },
+        { file: 'GuyverHudsonFiggy.jpg', alt: 'Three kids standing on a path in the woods.', crop: [10.78, 13.05, 68.82, 86.42] },
       ],
-      wave: { edge: 'cream' },
+      wave: { edge: 'steel' },
     },
     {
-      theme: 'slate',
+      theme: 'sky',
       intro: [
         [
           'Living across the street from one another, our summers were always intertwined. Over time, we began to',
@@ -377,10 +382,10 @@ export const story = {
           'where we had our first kiss. It wasn’t for another three years, in Madison, that everything really changed.',
         ],
       ],
-      wave: { edge: 'deep-plum', flip: true },
+      wave: { edge: 'pale', flip: true },
     },
     {
-      theme: 'mist',
+      theme: 'citron',
       quote: ['“I think it’s pretty obvious, but I’m falling in love with you.” –Ben'],
       years: '2018–2024',
       blurb: [
@@ -449,10 +454,10 @@ export const story = {
           ],
         },
       ],
-      wave: { edge: 'slate' },
+      wave: { edge: 'fern' },
     },
     {
-      theme: 'citron',
+      theme: 'green',
       years: '2024–2025',
       blurb: [
         'Molly moved into Ben’s house on August 27, 2024. With our CRV, Osito, the first',
@@ -478,20 +483,15 @@ export const story = {
           ],
         },
       ],
-      wave: { edge: 'mist', flip: true },
+      wave: { edge: 'blue', flip: true },
     },
     {
-      theme: 'forest',
+      theme: 'navy',
       quote: ['“Not only do I love you for all that you are,', 'I love you because you challenge me.” –Ben'],
       years: '2025–now',
-      story: [
-        'On **August 30, 2025**, as we were heading out for brunch to celebrate our 7-year',
-        'dating anniversary, Ben put on a collared shirt. Immediately suspicious, Molly',
-        'changed out of her sweatpants. Still, she was stunned when Ben got down on one knee and proposed in our partially',
-        'constructed mudroom with a ring he made. Ben suggested we live in a bubble for the day, but Molly immediately',
-        'FaceTimed Katy and Jim. After several more calls, we finally made it to brunch. We spent the rest of the day blackberry',
-        'picking—we still have gallon bags of berries in our freezer—and then Molly made a ring for Ben too. Best day ever!',
-      ],
+      // One paragraph, justified, so it wraps by itself.
+      story:
+        'On **August 30, 2025**, as we were heading out for brunch to celebrate our 7-year dating anniversary, Ben put on a collared shirt. Immediately suspicious, Molly changed out of her sweatpants. Still, she was stunned when Ben got down on one knee and proposed in our partially constructed mudroom with a ring he made the day before from copper wire. Ben suggested we live in a bubble for the day, but Molly FaceTimed Katy and Jim immediately. After several more calls, we finally made it to brunch. We spent the rest of the day blackberry picking—we still have gallon bags of berries in our freezer—and then Molly made a ring for Ben too. It was the best day. Over the next few months we designed a more official ring, but Molly is still very attached to the one Ben made, which she\u00A0wears on a necklace everyday. And, before we tiled the mudroom floor, we memorialized the moment in sharpie. ♥',
       rows: [
         {
           caption: ['August 30, 2025:', 'Proposal day!!!'],
@@ -504,7 +504,132 @@ export const story = {
             { file: 'Year8_2025_Proposal3_2.jpg', alt: 'A bucket full of blackberries.', crop: [32.47, 24.12, 48.59, 48.82] },
           ],
         },
+        {
+          photos: [
+            { file: 'Year8_2025_1.jpg', alt: 'Two people small against a hillside of granite boulders under a cloudy sky.', crop: [39.58, 37.93, 40.56, 40.74] },
+            { file: 'Year8_2025_2.jpg', alt: 'Ben and Molly laughing cheek to cheek, her hand on his face.', crop: [0.3, 0.41, 99.32, 99.29], wide: true },
+            { file: 'Year8_2025_3.jpg', alt: 'A selfie of Molly and Ben in sunglasses on a sunny beach.', crop: [0.54, 0.74, 99.13, 98.62] },
+            { file: 'Year8_2025_4.JPG', alt: 'Molly in a pink dress posing next to a witch costume in a mirror.', crop: [0.64, 0.41, 98.93, 99.28] },
+            { file: 'Year8_2026_6.jpg', alt: 'Ben in a white shirt and Molly in a flowered dress on a gravel lawn.', crop: [7.31, 3.9, 86.76, 86.91] },
+          ],
+        },
+        {
+          photos: [
+            { file: 'Year8_2026_7.jpg', alt: 'Molly and Ben holding up a heart made of coloured glass tiles.', crop: [29.77, 0.41, 55.49, 99.29] },
+            { file: 'Year8_2026_8.JPG', alt: 'Ben and Molly hugging under a rainbow.', crop: [5.45, 2.43, 86.93, 87.17] },
+            { file: 'Year8_2026_10.jpg', alt: 'Ben and Molly by the railing of a dock.', crop: [13.74, 14.08, 82.51, 82.74] },
+            { file: 'Year8_2026_5.jpg', alt: 'A selfie of Molly and Ben in ski helmets and goggles.', crop: [0.3, 0.41, 99.32, 99.29], wide: true },
+            { file: 'Year8_2026_9.jpg', alt: 'Ben and Molly hugging on a mountain above the clouds at sunset.', crop: [7.21, 15.62, 71.45, 71.61] },
+          ],
+        },
+        {
+          caption: ['August 8, 2026:', 'Engagement party!!!'],
+          arrow: 'down',
+          photos: [
+            { file: 'EngagementParty10.jpg', alt: 'Ben in a white shirt on a lawn, a little girl holding on to his leg.', crop: [0.54, 5.95, 98.93, 88.22] },
+            { file: 'EngagementParty7.jpg', alt: 'Guests gathered around a long table under an oak in the fog.', crop: [11.89, 0.36, 78.9, 88.76], wide: true },
+            { file: 'EngagementParty1.jpg', alt: 'Guests chatting on a lawn by a white house.', crop: [32.62, 0.41, 49.34, 99.29] },
+            { file: 'EngagementParty5.jpg', alt: 'Older guests in wooden folding chairs on the lawn.', crop: [0.64, 0.41, 98.93, 99.29] },
+            { file: 'EngagementParty13.jpg', alt: 'A red-haired young man shaking hands with a guest by a yellow house.', crop: [23.08, 11.44, 40.27, 80.91] },
+          ],
+        },
+        {
+          photos: [
+            { file: 'EngagementParty3.jpg', alt: 'A man and a woman smiling in a sunny field.', crop: [0.54, 5.95, 98.93, 88.22] },
+            { file: 'EngagementParty11.jpg', alt: 'A couple with their arms around each other at the party.', crop: [0.64, 0.41, 98.93, 99.29] },
+            { file: 'EngagementParty12.jpg', alt: 'Two men on a stone terrace in front of misty pines.', crop: [7.16, 0.34, 82.51, 82.97] },
+            { file: 'EngagementParty15.jpg', alt: 'Four guests in front of a shingled house and flower garden.', crop: [5.03, 0.38, 92.29, 92.11], wide: true },
+            { file: 'EngagementParty16.jpg', alt: 'A crowd of guests on the lawn.', crop: [24.35, 0.41, 49.24, 99.29] },
+          ],
+        },
+        {
+          caption: ['August 8, 2026:', 'Engagement party!!!'],
+          photos: [
+            { file: 'EngagementParty17.jpg', alt: 'A fluffy white dog next to a rowboat on the grass.', crop: [22.36, 0.41, 49.24, 99.29] },
+            { file: 'EngagementParty6.jpg', alt: 'Five people standing in a field in front of tall pines.', crop: [0.54, 0.41, 99.13, 99.29] },
+            { file: 'EngagementParty9.jpg', alt: 'Guests leaning in around a long table on the lawn.', crop: [5.32, 0.41, 88.14, 99.29], wide: true },
+            { file: 'EngagementParty.JPG', alt: 'Two women smiling in the fog, one holding a red cup.', crop: [28.66, 0.41, 48.91, 99.29] },
+            { file: 'EngagementParty4.jpg', alt: 'Two people shucking oysters at an outdoor table.', crop: [0.54, 5.95, 98.93, 88.22] },
+          ],
+        },
+        {
+          photos: [
+            { file: 'Year9_2026_3.jpg', alt: 'A selfie of Ben and Molly in sunglasses by the water.', crop: [0.54, 0.41, 99.13, 99.29] },
+            { file: 'Year9_2026_6.JPG', alt: 'A selfie of Molly and Ben on a rocky overlook above a valley.', crop: [0.64, 0.41, 98.93, 99.29] },
+            { file: 'Year9_2026_2.JPG', alt: 'Ben in a suit and Molly in a dress on a gravel path.', crop: [13.21, 16.58, 80.68, 80.91] },
+            { file: 'Year9_2026_5.jpg', alt: 'A selfie of Molly in a red top and Ben in sunglasses under a tree.', crop: [0.64, 0.41, 98.93, 99.29] },
+            { file: 'Year9_2026_1.jpg', alt: 'Ben and Molly dancing down a quiet street.', crop: [0.64, 0.41, 98.93, 99.29] },
+            { file: 'Year9_2026_4.jpg', alt: 'Ben and Molly at a table on a sunny patio.', crop: [0.64, 0.41, 98.93, 99.28] },
+          ],
+        },
       ],
+      outro: [
+        [
+          'Now here we are! We are completely in love with our life and everyone in it. All of this feels so surreal to us',
+          'and we couldn’t be more grateful. To us, getting married is about choosing each other as family and',
+          'celebrating our love for each other and all of you. We are truly so excited for all of our worlds to collide in',
+          'September 2028 in the place we cherish most. Thank you for being a part of our lives.',
+        ],
+      ],
+      wave: { edge: 'orange' },
+    },
+    {
+      theme: 'tan',
+      quote: ['We are so lucky to have friends who feel like family', 'and family who are our best friends.'],
+      intro: ['We love you all ♥'],
+      rows: [
+        {
+          photos: [
+            { file: '9HeatherAlexDuncan.jpg', alt: 'Three men in suits and two women in dresses on a lawn.', crop: [0.64, 0.41, 98.93, 99.29] },
+            { file: '91Buggys.jpg', alt: 'A family on a backyard swing set.', crop: [6.94, 0.41, 86.19, 99.29], wide: true },
+            { file: '171SullivanMatthews.jpg', alt: 'Six people standing on a lawn by the water.', crop: [8.11, 19.85, 77.14, 77.28] },
+            { file: '118FiggyJonny2.jpg', alt: 'Four friends on a tennis court.', crop: [11.82, 19.56, 70.3, 70.58] },
+            { file: '86Tracy.jpg', alt: 'A woman and a man in sunglasses at a restaurant table.', crop: [0.54, 0.41, 99.13, 99.29] },
+          ],
+        },
+        {
+          photos: [
+            { file: '124BenAngela.jpg', alt: 'Three people sitting on a big rock in a field.', crop: [24.69, 0.41, 55.49, 99.29] },
+            { file: '49Syd3.jpg', alt: 'Two young women smiling in a candlelit room.', crop: [37.45, 0.41, 49.24, 99.29] },
+            { file: '194AlexJon.jpg', alt: 'Five people in sports jerseys on a porch.', crop: [6.21, 5.99, 85.74, 85.89] },
+            { file: '139CoHoWiWeiHolly.jpg', alt: 'A big group at a restaurant table.', crop: [4.28, 12.22, 87.55, 87.43], wide: true },
+            { file: '47TamiaFowlkes.jpg', alt: 'Two young women in a booth at a restaurant.', crop: [22.46, 0.41, 49.24, 99.29] },
+          ],
+        },
+        {
+          photos: [
+            { file: '69Melissa.jpg', alt: 'Seven people in a garden by a flowering tree.', crop: [0.24, 14.39, 85.49, 85.39] },
+            { file: '134UnclesJoeBen.jpg', alt: 'A group in formal clothes posing close together.', crop: [5.57, 0.37, 88.79, 99.41] },
+            { file: '70AbiVedaJack.jpg', alt: 'A group of kids on a porch.', crop: [5.91, 0.37, 88.26, 99.41] },
+          ],
+        },
+        {
+          photos: [
+            { file: '0RandyMoore.jpg', alt: 'A family on a lawn with a golden retriever.', crop: [23.14, 0.41, 49.34, 99.28] },
+            { file: '0FrankKehoe.jpg', alt: 'An older man and a young woman in a red cap holding a baby.', crop: [20.8, 0.41, 55.21, 99.28] },
+            { file: '12Gast-BrayRowanEmily.jpg', alt: 'Four friends dressed up in a photo booth.', crop: [10.36, 0.41, 88.14, 99.28], wide: true },
+            { file: '54Kennady2.jpg', alt: 'Two hikers on a ridge below snowy mountains.', crop: [40.62, 19.1, 30.92, 73.96] },
+            { file: '39StellaCampodonico.jpg', alt: 'Two young women in jerseys on a football field.', crop: [15.42, 23.64, 67.07, 67.49] },
+          ],
+        },
+        {
+          photos: [
+            { file: '16JoeDylan.jpg', alt: 'Friends around a table outside a shingled house.', crop: [7.13, 0.35, 85.44, 85.39], wide: true },
+            { file: '22TedZanderRowanDuncanAlex.jpg', alt: 'A group sitting in the snow on a ski slope.', crop: [14.8, 0.41, 55.49, 99.29] },
+            { file: '37AnnaMaggie.jpg', alt: 'Four friends on a deck.', crop: [0.52, 0.39, 95.66, 96.03] },
+            { file: '196HeatherSmith2.jpg', alt: 'Two women smiling at a graduation, one wearing leis.', crop: [0.54, 4.61, 98.93, 90.68] },
+            { missing: 'Photo of friends and family' },
+          ],
+        },
+        {
+          photos: [
+            { file: '147Lofts1.jpg', alt: 'A group of friends on a deck with a golden retriever.', crop: [8.23, 16.6, 76.38, 76.24] },
+            { file: '41JillMegCaroline.jpg', alt: 'A selfie of six young women.', crop: [0.27, 0.36, 99.51, 99.41] },
+            { file: '97CaitBradleysJarrettMarthaTina.jpg', alt: 'A big group of family and friends on a lawn.', crop: [13.42, 7.64, 78.15, 78.06] },
+          ],
+        },
+      ],
+      wave: { edge: 'blue', flip: true },
     },
   ],
 };

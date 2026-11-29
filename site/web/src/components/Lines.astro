@@ -1,6 +1,7 @@
 ---
 // A paragraph's text for the Our Story page: a string, or a list of lines to
-// break exactly there. Words in **double stars** come out bold.
+// break exactly there. Words in **double stars** come out bold, and a ♥ is
+// drawn as a heart.
 // `script` is for quotes in the script font, whose copy here makes the dash
 // wider than Canva's, so it's pulled in to match. Each line is wrapped in a
 // span, so the page can space out one line's words.
@@ -8,15 +9,20 @@ const { text, script = false } = Astro.props;
 const lines = Array.isArray(text) ? text : [text];
 // Splitting on the starred parts leaves them at the odd places.
 const parts = (line) => line.split(/\*\*(.+?)\*\*/);
-// Likewise, splitting on the dash leaves it at the odd places.
-const nudged = (part) => (script ? part.split(/(–)/) : [part]);
+// Likewise, splitting on the dash or the heart leaves them at the odd places.
+const marks = script ? /(–|♥)/ : /(♥)/;
+const heart = 'M8 14.2 1.9 8.4A3.7 3.7 0 0 1 8 3.4a3.7 3.7 0 0 1 6.1 5Z';
 ---
 {lines.map((line, i) => (
   <Fragment>
     {i > 0 && <br />}
     <span class="line">
       {parts(line).map((part, j) => {
-        const pieces = nudged(part).map((piece, k) => (k % 2 ? <span class="narrow-dash">{piece}</span> : piece));
+        const pieces = part.split(marks).map((piece, k) =>
+          k % 2 === 0 ? piece
+          : piece === '♥' ? <svg class="heart" viewBox="0 0 16 16" role="img" aria-label="love"><path d={heart} /></svg>
+          : <span class="narrow-dash">{piece}</span>,
+        );
         return j % 2 ? <strong>{pieces}</strong> : pieces;
       })}
     </span>
@@ -26,5 +32,11 @@ const nudged = (part) => (script ? part.split(/(–)/) : [part]);
 <style>
   .narrow-dash {
     margin-right: -0.25em;
+  }
+  .heart {
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.12em;
+    fill: currentColor;
   }
 </style>

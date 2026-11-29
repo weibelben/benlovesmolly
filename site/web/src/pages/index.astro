@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Lines from '../components/Lines.astro';
@@ -48,7 +49,7 @@ const place = (i) => {
   return x === undefined ? undefined : `--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}; --lead: ${lead}; --gap: ${gap}`;
 };
 ---
-<Base overlay>
+<Base overlay footerUnder={36.5}>
   <div class="home">
     <!-- Coordinates below are the mockup's: 1080 wide, the photo 671 tall. -->
     <header class="hero">
@@ -80,7 +81,18 @@ const place = (i) => {
       <!-- The weekend, in boxes laid over an aerial photo. -->
       <div class="schedule">
         <div class="aerial">
-          <Photo src={home.aerial ? images[home.aerial] : undefined} alt="" ratio={null} sizes="90vw" label="Aerial photo coming soon" />
+          {home.aerial && images[home.aerial] ? (
+            <Image
+              class:list={['turned', home.aerialTurn]}
+              src={images[home.aerial]}
+              alt=""
+              widths={[800, 1200, 1600, 2000, 2800]}
+              sizes="160vw"
+              loading="lazy"
+            />
+          ) : (
+            <Photo alt="" ratio={null} label="Aerial photo coming soon" />
+          )}
         </div>
         {boxes.map(({ theme, date, venue }, i) => (
           <div class:list={['box', theme, { banner: !venue }]} style={place(i)}>
@@ -224,12 +236,34 @@ const place = (i) => {
     color: var(--cream);
     text-align: center;
   }
+  /* A container, so the photo inside can be sized by the box's height. */
   .aerial {
     position: absolute;
     inset: 0 calc(56.6 * var(--u)) 0 calc(56.3 * var(--u));
+    overflow: hidden;
+    container-type: size;
   }
   .aerial :global(.photo) {
     height: 100%;
+  }
+  /* A landscape photo turned a quarter turn to stand up in the tall box: laid
+     out the box's height wide and its width tall, then turned about its
+     centre. It covers the box whatever its shape, as on a phone. */
+  .aerial :global(.turned) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100cqh;
+    max-width: none;
+    height: 100cqw;
+    object-fit: cover;
+    translate: -50% -50%;
+  }
+  .aerial :global(.turned.right) {
+    rotate: 90deg;
+  }
+  .aerial :global(.turned.left) {
+    rotate: -90deg;
   }
   .box {
     position: absolute;
