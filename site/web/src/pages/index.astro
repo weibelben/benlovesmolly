@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Lines from '../components/Lines.astro';
-import { couple, home, schedule } from '../data/wedding.js';
+import { couple, home, nameNote, schedule } from '../data/wedding.js';
 import '@fontsource/gelasio/400.css';
 import '@fontsource/gelasio/400-italic.css';
 import '@fontsource/gelasio/700.css';
@@ -38,9 +38,9 @@ const boxes = schedule.flatMap(({ date, theme, venues }) =>
 // width and height. Then, baseline to baseline, the space above the first
 // event's name and above each attire or note, which the mockup varies a little.
 const places = [
-  [190.6, 33.4, 699.4, 385.9, 49.1, 41.1],
-  [108.2, 441.7, 863.8, 96.4],
-  [108.2, 560.6, 312.9, 272.5, 44.9, 37.3],
+  [190.6, 33.4, 698.8, 364.3, 49.1, 41.1],
+  [108.2, 420.2, 863.8, 96.4],
+  [108.2, 539.1, 312.9, 272.5, 44.9, 37.3],
   [653.5, 1021.3, 318.3, 369.3, 49.1, 37.3],
   [190.6, 1412.6, 698.6, 272.2, 45.4, 37.3],
 ];
@@ -115,6 +115,17 @@ const place = (i) => {
         ))}
       </div>
 
+      <!-- Why we're both becoming Mosses, in a box of its own. -->
+      <section class="name-note">
+        <h2>
+          <svg viewBox="0 0 966.8 195" role="img" aria-label={`${nameNote.heading}: ${nameNote.title}`}>
+            <text class="heading" x="371.4" y="40.7" textLength="222.6" lengthAdjust="spacing">{nameNote.heading}</text>
+            <text class="title" x="122.4" y="146.4">{nameNote.title}</text>
+          </svg>
+        </h2>
+        <p><Lines text={nameNote.text} /></p>
+      </section>
+
       <!-- Waves down over the footer's photo, with a citron line under it. -->
       <svg class="wave bottom" viewBox="0 0 1080 36.5" preserveAspectRatio="none" aria-hidden="true">
         <path class="line" d={edge({ startHigh: true, dy: 10.8, depth: 36.5, fromTop: false })} />
@@ -130,7 +141,8 @@ const place = (i) => {
     --pale: #e3e2b3;
     --citron: #c5cc84;
     --cream: #fffcf0;
-    --forest: #285133;
+    --olive: #4e5417;
+    --moss: #73793c;
     container-type: inline-size;
     background: var(--cream);
   }
@@ -170,16 +182,17 @@ const place = (i) => {
   }
   .date {
     font-size: 30px;
-    fill: var(--forest);
+    fill: var(--olive);
   }
 
-  /* The pale green section: the place, then the schedule, with as much green
-     below the schedule as there is between it and the place. Its bottom wave
-     hangs over the footer's photo. */
+  /* The pale green section: the place, then the schedule and the note on our
+     name, with as much green below the note down to the top of the bottom wave
+     (its crests at the sides) as beside it. The wave hangs over the footer's
+     photo. */
   .island {
     position: relative;
     z-index: 1;
-    padding-bottom: calc(100 * var(--u));
+    padding-bottom: calc(56.5 * var(--u));
     background: var(--pale);
   }
   .wave {
@@ -216,13 +229,14 @@ const place = (i) => {
     font-family: 'Le Studio Nocturne', cursive;
     font-size: 71.5px;
     font-weight: 400;
-    fill: var(--cream);
+    fill: var(--olive);
   }
   .place .invite {
     font-family: 'Jost', sans-serif;
     font-weight: 500;
     font-size: 19.2px;
     text-transform: uppercase;
+    fill: var(--moss);
   }
 
   /* The photo, inset at the sides, with each box placed over it as in the
@@ -232,7 +246,7 @@ const place = (i) => {
   .schedule {
     position: relative;
     height: calc(1719 * var(--u));
-    margin-top: calc(100 * var(--u));
+    margin-top: calc(50 * var(--u));
     color: var(--cream);
     text-align: center;
   }
@@ -241,6 +255,7 @@ const place = (i) => {
     position: absolute;
     inset: 0 calc(56.6 * var(--u)) 0 calc(56.3 * var(--u));
     overflow: hidden;
+    border-radius: calc(18.7 * var(--u));
     container-type: size;
   }
   .aerial :global(.photo) {
@@ -272,6 +287,7 @@ const place = (i) => {
     width: calc(var(--w) * var(--u));
     height: calc(var(--h) * var(--u));
     padding-top: calc(17 * var(--u));
+    border-radius: calc(18.7 * var(--u));
     background: color-mix(in srgb, var(--bg) 90%, transparent);
   }
   .box:has(.day) {
@@ -279,15 +295,18 @@ const place = (i) => {
   }
   .green {
     --bg: #c5cc84;
-    --ink: #285133;
+    --ink: #4e5417;
+    --time: #73793c;
   }
   .blue {
     --bg: #94b7cd;
     --ink: #234057;
+    --time: #366792;
   }
   .plum {
     --bg: #b58ba5;
     --ink: #740d48;
+    --time: #831e58;
   }
   .day,
   .venue,
@@ -342,6 +361,7 @@ const place = (i) => {
   }
   .time {
     margin-top: calc(3.1 * var(--u));
+    color: var(--time);
   }
   .attire,
   .note {
@@ -352,6 +372,45 @@ const place = (i) => {
   }
   .note {
     font-style: italic;
+  }
+
+  /* The note on our name: the heading and title drawn like the place above,
+     then the text, its first baseline 220.9u from the box's top and its last
+     27.2u from the bottom. Gelasio's line box puts the baseline 0.98em down
+     from its top here, and leaves 0.39em below it. */
+  .name-note {
+    margin: calc(37 * var(--u)) calc(56.6 * var(--u)) 0 calc(56.3 * var(--u));
+    padding: 0 calc(20 * var(--u)) calc(20.1 * var(--u));
+    border-radius: calc(18.7 * var(--u));
+    background: var(--citron);
+    color: var(--cream);
+    text-align: center;
+  }
+  .name-note h2 {
+    margin: 0 calc(-20 * var(--u));
+  }
+  .name-note svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: 'Le Studio Nocturne', cursive;
+    font-size: 71.5px;
+    font-weight: 400;
+    fill: var(--olive);
+  }
+  .name-note .heading {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 19.2px;
+    text-transform: uppercase;
+    fill: var(--moss);
+  }
+  .name-note p {
+    margin: calc(8.25 * var(--u)) 0 0;
+    font-family: 'Gelasio', serif;
+    font-size: calc(18 * var(--u));
+    line-height: calc(24.75 * var(--u));
   }
 
   /* On a phone the boxes stack down the photo, with text big enough to read,
@@ -410,11 +469,24 @@ const place = (i) => {
     .note {
       margin-top: 0.75rem;
     }
-    .note :global(br) {
+    .note :global(br),
+    .name-note p :global(br) {
       display: none;
     }
-    .note :global(.line:not(:last-child))::after {
+    .note :global(.line:not(:last-child))::after,
+    .name-note p :global(.line:not(:last-child))::after {
       content: ' ';
+    }
+    .name-note {
+      padding: 0 1rem 1.25rem;
+    }
+    .name-note h2 {
+      margin: 0 -1rem;
+    }
+    .name-note p {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      line-height: 1.4;
     }
   }
 </style>

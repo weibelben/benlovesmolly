@@ -437,6 +437,12 @@ const columns = (photos) => photos.map((photo) => (photo.wide ? '293.4fr' : '164
   .navy .quote :global(.line:last-of-type) {
     word-spacing: 0.15em;
   }
+  /* Likewise the y of "lucky" and the f of "feel" hang into "family" and
+     "best" below. Wider spaces on the second line spread its words out from
+     the middle, clear of both; anything from 0.16em to 0.26em does it. */
+  .tan .quote :global(.line:last-of-type) {
+    word-spacing: 0.2em;
+  }
   .dots {
     height: calc(5.4 * var(--u));
     margin: calc(27.4 * var(--u)) 0 calc(18.5 * var(--u));
