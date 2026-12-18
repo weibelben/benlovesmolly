@@ -313,7 +313,7 @@ export const story = {
     right: 'It’s where we grew up, made lifelong friendships, and fell in love.',
   },
   // The page below the big photo: a run of sections, one after another. Each has
-  // a colour (`theme`: plum, sky, citron, green, navy or tan), which also sets
+  // a colour (`theme`: plum, sky, citron, moss, navy or tan), which also sets
   // the colour of its photo frames, and any of, in this order:
   //   quote          lines of a quote in script, with a dotted line under it
   //   years + blurb  the heading row, years on the left and a note beside them
@@ -470,10 +470,10 @@ export const story = {
           ],
         },
       ],
-      wave: { edge: 'fern' },
+      wave: { edge: 'olive' },
     },
     {
-      theme: 'green',
+      theme: 'moss',
       years: '2024–2025',
       blurb: [
         'Molly moved into Ben’s house on August 27, 2024. With our CRV, Osito, the first',
@@ -505,9 +505,18 @@ export const story = {
       theme: 'navy',
       quote: ['“Not only do I love you for all that you are,', 'I love you because you challenge me.” –Ben'],
       years: '2025–now',
-      // One paragraph, justified, so it wraps by itself.
-      story:
-        'On **August 30, 2025**, as we were heading out for brunch to celebrate our 7-year dating anniversary, Ben put on a collared shirt. Immediately suspicious, Molly changed out of her sweatpants. Still, she was stunned when Ben got down on one knee and proposed in our partially constructed mudroom with a ring he made the day before from copper wire. Ben suggested we live in a bubble for the day, but Molly FaceTimed Katy and Jim immediately. After several more calls, we finally made it to brunch. We spent the rest of the day blackberry picking—we still have gallon bags of berries in our freezer—and then Molly made a ring for Ben too. It was the best day. Over the next few months we designed a more official ring, but Molly is still very attached to the one Ben made, which she\u00A0wears on a necklace everyday. And, before we tiled the mudroom floor, we memorialized the moment in sharpie. ♥',
+      // Justified, with the first two lines beside the years. Broken where the
+      // mockup breaks it, as the browser's copy of the font runs a little wider.
+      story: [
+        'On **August 30, 2025**, as we were heading out for brunch to celebrate our 7-year dating',
+        'anniversary, Ben put on a collared shirt. Immediately suspicious, Molly changed out of her',
+        'sweatpants. Still, she was stunned when Ben got down on one knee and proposed in our partially constructed mudroom',
+        'with a ring he made the day before from copper wire. Ben suggested we live in a bubble for the day, but Molly FaceTimed',
+        'Katy and Jim immediately. After several more calls, we finally made it to brunch. We spent the rest of the day blackberry',
+        'picking—we still have gallon bags of berries in our freezer—and then Molly made a ring for Ben too. It was the best day.',
+        'Over the next few months we designed a more official ring, but Molly is still very attached to the one Ben made, which',
+        'she wears on a necklace everyday. And, before we tiled the mudroom floor, we memorialized the moment in sharpie. ♥',
+      ],
       rows: [
         {
           caption: ['August 30, 2025:', 'Proposal day!!!'],
@@ -599,7 +608,7 @@ export const story = {
             { file: '9HeatherAlexDuncan.jpg', alt: 'Three men in suits and two women in dresses on a lawn.', crop: [0.64, 0.41, 98.93, 99.29] },
             { file: '91Buggys.jpg', alt: 'A family on a backyard swing set.', crop: [6.94, 0.41, 86.19, 99.29], wide: true },
             { file: '171SullivanMatthews.jpg', alt: 'Six people standing on a lawn by the water.', crop: [8.11, 19.85, 77.14, 77.28] },
-            { file: '118FiggyJonny2.jpg', alt: 'Four friends on a tennis court.', crop: [11.82, 19.56, 70.3, 70.58] },
+            { file: '118FiggyJonny2.jpg', alt: 'Four friends on a tennis court.', crop: [6.51, 7.74, 91.48, 91.82] },
             { file: '86Tracy.jpg', alt: 'A woman and a man in sunglasses at a restaurant table.', crop: [0.54, 0.41, 99.13, 99.29] },
           ],
         },
@@ -634,7 +643,7 @@ export const story = {
             { file: '22TedZanderRowanDuncanAlex.jpg', alt: 'A group sitting in the snow on a ski slope.', crop: [14.8, 0.41, 55.49, 99.29] },
             { file: '37AnnaMaggie.jpg', alt: 'Four friends on a deck.', crop: [0.52, 0.39, 95.66, 96.03] },
             { file: '196HeatherSmith2.jpg', alt: 'Two women smiling at a graduation, one wearing leis.', crop: [0.54, 4.61, 98.93, 90.68] },
-            { missing: 'Photo of friends and family' },
+            { file: 'FriendsWreath.jpg', alt: 'Four friends in front of a glass door hung with a Christmas wreath.', crop: [22.16, 0.41, 55.6, 99.29] },
           ],
         },
         {
