@@ -42,19 +42,19 @@ export const home = {
 };
 
 // Below the schedule on the home page, a note on why we're both becoming
-// Mosses. The text is a list of lines, broken where the mockup breaks them;
-// **double stars** make words bold and *single stars* italic.
+// Mosses. The text is a list of paragraphs, each a list of lines broken where
+// the mockup breaks them; **double stars** make words bold and *single stars*
+// italic.
 export const nameNote = {
-  heading: 'A note on our name',
-  title: 'The Moss Family',
+  title: 'The Moss Wedding',
   text: [
-    'We are both changing our last names to Moss. Eight years in, we love each other deeply and know we want to',
-    'spend our lives together. We view our wedding as a way to celebrate this with our people and mark the formal',
-    'beginning of our family. An important part of this for us is a shared, family name to connect us. Though',
-    'Kehoe and Weibel are maybe the obvious choices, Ben is not *just* becoming a Kehoe, and Molly is not *just*',
-    'becoming a Weibel. **We are creating something new.** We made a list of all of our family names—and',
-    'some of Ben’s favorite ancient Rome-inspired suggestions—and chose the one that felt the most like us.',
-    'Moss connects us to Cranberry, it reminds us of our shared love of the outdoors, and it just felt right.',
+    [
+      'An important part of getting married for us is a shared, family name to connect us. Though Kehoe and',
+      'Weibel are maybe the obvious choices, Ben is not *just* becoming a Kehoe, and Molly is not *just* becoming a',
+      'Weibel. So we made a long list of all of our family names—and some of Ben’s favorite ancient Rome-inspired',
+      'suggestions—and chose the one that felt the most like us.',
+    ],
+    ['**Moss connects us to Cranberry, it reminds us of our shared love of the outdoors, and it just felt right.**'],
   ],
 };
 
@@ -73,12 +73,12 @@ export const schedule = [
         events: [
           {
             name: 'Welcome Dinner',
-            time: '7:00 – 9:00 p.m.',
+            time: 'Time TBA',
             attire: 'Dressy Casual Attire',
             note: [
-              'There will be delicious food & drinks and some amazing speeches. For guests staying',
-              'off island, please take the 6:00 p.m. Beal & Bunker ferry from Northeast Harbor to the',
-              'islands. The late boat will pick you up on the island at 9:15 p.m. and bring you back.',
+              'Guaranteed: delicious food & drinks and some amazing speeches!!',
+              'For guests staying off-island, we will be in touch with details about boats to',
+              'transport you to and from Northeast Harbor and the island.',
             ],
           },
         ],
@@ -97,7 +97,7 @@ export const schedule = [
             name: 'Wedding Ceremony',
             time: '3:30 – 4:30 p.m.',
             attire: 'Garden Cocktail Attire',
-            note: ['Following the ceremony, we will have a', 'toast and enjoy a moment in the garden.'],
+            note: ['Following the ceremony, we will have a toast', 'and enjoy a moment in the garden.'],
           },
         ],
       },
@@ -108,12 +108,12 @@ export const schedule = [
           {
             name: 'Cocktail Hour',
             time: '5:00 – 6:00 p.m.',
-            note: ['Arrive at The Dock to enjoy drinks', 'and hors d’oeuvres prior to dinner.'],
+            note: ['Arrive at The Dock to enjoy drinks and', 'hors d’oeuvres prior to dinner.'],
           },
           {
             name: 'Dinner & Dancing',
             time: '6:00 – 10:00 p.m.',
-            note: ['Boats will bring guests back to the', 'island and Northeast Harbor.'],
+            note: ['Boats will bring guests back to the island', 'and Northeast Harbor.'],
           },
         ],
       },
@@ -128,9 +128,8 @@ export const schedule = [
         address: ['35 Cranberry Road, Cranberry Island, ME 04625'],
         events: [
           {
-            name: 'Send Off',
+            name: 'Send Off Brunch',
             time: '10:30 – 1:00 p.m.',
-            note: ['Relax, eat some food, and say your goodbyes!'],
           },
         ],
       },
