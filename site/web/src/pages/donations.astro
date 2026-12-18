@@ -1,0 +1,384 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Lines from '../components/Lines.astro';
+import { donations } from '../data/wedding.js';
+import '@fontsource/gelasio/400.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
+
+// Every image in src/assets/donations/, keyed by file name.
+const files = import.meta.glob('../assets/donations/*.{jpg,jpeg,png,webp,avif,svg,JPG,JPEG,PNG}', { eager: true, import: 'default' });
+const images = Object.fromEntries(Object.entries(files).map(([path, image]) => [path.split('/').pop(), image]));
+
+// The wave over the bottom of the photo, as on the Our Story page: 1080 wide,
+// rising and dipping 29.7 units every 180, high at the sides, `dy` down.
+const wave = (dy) => {
+  const hi = dy, lo = 29.7 + dy;
+  let d = `M0 ${hi}`;
+  for (let x = 0; x < 1080; x += 360) d += ` C${x + 90} ${hi} ${x + 90} ${lo} ${x + 180} ${lo} C${x + 270} ${lo} ${x + 270} ${hi} ${x + 360} ${hi}`;
+  return d;
+};
+// The wave over the footer, as on the home page: rising and dipping 25.7 every
+// 180, crests at the sides, `dy` down, filled from the top down to it.
+const bottomEdge = (dy) => {
+  const lo = 25.7 + dy, hi = dy;
+  let d = `M0 0 V${hi}`;
+  for (let x = 0; x < 1080; x += 360) d += ` C${x + 90} ${hi} ${x + 90} ${lo} ${x + 180} ${lo} C${x + 270} ${lo} ${x + 270} ${hi} ${x + 360} ${hi}`;
+  return `${d} V0 Z`;
+};
+---
+<Base title="Donations" overlay footerUnder={36.5}>
+  <div class="donations">
+    <!-- Coordinates are the mockup's: 1080 wide, the photo window 641.6 tall. -->
+    <header class="hero">
+      <div class="stage">
+        <Photo src={images[donations.photo]} alt={donations.alt} ratio={null} sizes="130vw" />
+      </div>
+      <svg class="lettering" viewBox="0 0 1080 641.6" aria-hidden="true">
+        <text x="335.6" y="154">Donations</text>
+      </svg>
+      <h1 class="visually-hidden">Donations</h1>
+    </header>
+
+    <section class="gifts">
+      <!-- Waves up over the bottom of the photo: a citron line, then olive. -->
+      <svg class="wave top" viewBox="0 -12 1080 43" preserveAspectRatio="none" aria-hidden="true">
+        <path class="line" d={`${wave(-12)} V31 H0 Z`} />
+        <path d={`${wave(0)} V31 H0 Z`} />
+      </svg>
+
+      <h2 class="heading">{donations.heading}</h2>
+      <p class="kicker">{donations.kicker}</p>
+      <p class="intro"><Lines text={donations.intro} /></p>
+
+      <!-- A column each, their rows lined up across the three: the name, the
+           note, then each organization. -->
+      <div class="cards">
+        {donations.columns.map((column) => (
+          <section class="card">
+            <h3 class="name">{column.name}</h3>
+            <p class="note"><Lines text={column.intro} /></p>
+            {column.orgs.map((org) => (
+              <div class="org">
+                {org.logo ? (
+                  <div class="logo" style={`--h: ${org.logoHeight}`}>
+                    {images[org.logo] ? (
+                      <Image src={images[org.logo]} alt={org.name} widths={[400, 800]} sizes="30vw" loading="lazy" />
+                    ) : (
+                      <span class="stand-in">{org.name}</span>
+                    )}
+                  </div>
+                ) : (
+                  <h4 class="org-name">{org.name}</h4>
+                )}
+                <p class="blurb"><Lines text={org.text} /></p>
+                <a class="donate" href={org.url} target={org.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                  Donate<span class="visually-hidden"> to {org.name}</span>
+                </a>
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <!-- Waves down over the footer's photo, with a citron line under it. -->
+      <svg class="wave bottom" viewBox="0 0 1080 36.5" preserveAspectRatio="none" aria-hidden="true">
+        <path class="line" d={bottomEdge(10.8)} />
+        <path d={bottomEdge(0)} />
+      </svg>
+    </section>
+  </div>
+</Base>
+
+<style>
+  /* Measured in mockup units: 1u is 1/1080 of the page width. */
+  .donations {
+    --olive: #4e5417;
+    --moss: #73793c;
+    --citron: #c5cc84;
+    --pale: #e3e2b3;
+    --cream: #fffcf0;
+    container-type: inline-size;
+  }
+  .hero,
+  .gifts {
+    --u: calc(100cqw / 1080);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The photo, 1379.4 wide with its left edge 149.77 left of the window's,
+     cropped by the window. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1080 / 641.6;
+  }
+  .stage {
+    position: absolute;
+    top: 0;
+    left: calc(-149.77 * var(--u));
+    width: calc(1379.4 * var(--u));
+    aspect-ratio: 16 / 9;
+  }
+  .stage :global(.photo) {
+    width: 100%;
+    height: 100%;
+  }
+  .lettering {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Le Studio Nocturne', cursive;
+    font-size: 70px;
+    fill: var(--cream);
+    pointer-events: none;
+  }
+
+  /* The olive section. Each line is placed by its baseline as in the mockup:
+     each margin is the space between baselines less the line boxes' parts
+     above and below them. */
+  .gifts {
+    position: relative;
+    z-index: 1;
+    padding: calc(24.5 * var(--u)) 0 calc(56.5 * var(--u));
+    background: var(--olive);
+    color: var(--cream);
+    text-align: center;
+  }
+  .wave {
+    position: absolute;
+    left: 0;
+    display: block;
+    width: 100%;
+    fill: var(--olive);
+  }
+  .wave .line {
+    fill: var(--citron);
+  }
+  .wave.top {
+    bottom: calc(100% - 1px);
+    height: calc(43 * var(--u) + 1px);
+  }
+  .wave.bottom {
+    top: calc(100% - 1px);
+    height: calc(36.5 * var(--u));
+  }
+  .heading,
+  .name {
+    margin: 0;
+    font-family: 'Le Studio Nocturne', cursive;
+    font-size: calc(30 * var(--u));
+    font-weight: 400;
+    line-height: calc(40 * var(--u));
+    color: var(--pale);
+  }
+  .kicker {
+    margin: calc(19.2 * var(--u)) 0 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: calc(19.3 * var(--u));
+    font-weight: 700;
+    line-height: calc(24 * var(--u));
+    color: var(--moss);
+    text-transform: uppercase;
+  }
+  .intro,
+  .blurb {
+    font-family: 'Gelasio', serif;
+    font-size: calc(16 * var(--u));
+    line-height: calc(21.7 * var(--u));
+  }
+  .intro {
+    margin: calc(7.6 * var(--u)) 0 0;
+  }
+
+  /* Three columns whose rows line up across them, so each organization
+     starts level with its neighbours'. */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: calc(45.75 * var(--u));
+    margin-top: calc(35.25 * var(--u));
+    padding: 0 calc(53.25 * var(--u)) 0 calc(52.5 * var(--u));
+  }
+  .card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+    padding: calc(28.05 * var(--u)) calc(6 * var(--u)) calc(29.7 * var(--u));
+    border-radius: calc(22 * var(--u));
+    background: var(--moss);
+  }
+  .note {
+    margin: calc(17.6 * var(--u)) 0 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: calc(16 * var(--u));
+    font-weight: 600;
+    line-height: calc(21.7 * var(--u));
+    color: var(--citron);
+  }
+  .org {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: calc(23.95 * var(--u));
+  }
+  .org + .org {
+    margin-top: calc(40.1 * var(--u));
+  }
+  /* A logo, as tall as in the mockup and no wider than the column. */
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: calc(var(--h) * var(--u));
+  }
+  .logo :global(img) {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  /* Stands in for a logo until it's added. */
+  .stand-in {
+    font-family: 'Montserrat', sans-serif;
+    font-size: calc(20 * var(--u));
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--citron);
+    text-transform: uppercase;
+  }
+  .org-name {
+    margin: calc(-3.4 * var(--u)) 0 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: calc(24.3 * var(--u));
+    font-weight: 700;
+    line-height: calc(30 * var(--u));
+    color: var(--citron);
+    text-transform: uppercase;
+  }
+  .blurb {
+    margin: calc(8 * var(--u)) 0 0;
+    color: #fff;
+  }
+  .org-name + .blurb {
+    margin-top: calc(7.1 * var(--u));
+  }
+  .blurb :global(sup) {
+    font-size: 0.62em;
+    line-height: 0;
+  }
+  .donate {
+    display: block;
+    box-sizing: border-box;
+    width: calc(89.25 * var(--u));
+    height: calc(37.5 * var(--u));
+    margin-top: calc(12.7 * var(--u));
+    padding-top: calc(5.6 * var(--u));
+    border: calc(3 * var(--u)) solid var(--pale);
+    background: var(--citron);
+    font-family: 'Montserrat', sans-serif;
+    font-size: calc(14.3 * var(--u));
+    font-weight: 500;
+    line-height: calc(20 * var(--u));
+    color: var(--olive);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .donate:hover,
+  .donate:focus-visible {
+    background: var(--pale);
+  }
+
+  /* On a phone the columns stack, with text big enough to read, and the
+     lines wrap to fit. */
+  @media (max-width: 700px) {
+    .gifts {
+      padding-top: 1.75rem;
+    }
+    .intro,
+    .blurb,
+    .note {
+      padding: 0 1rem;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .intro :global(br),
+    .note :global(br),
+    .blurb :global(br) {
+      display: none;
+    }
+    .intro :global(.line:not(:last-child))::after,
+    .note :global(.line:not(:last-child))::after,
+    .blurb :global(.line:not(:last-child))::after {
+      content: ' ';
+    }
+    .heading,
+    .name {
+      font-size: 1.9rem;
+      line-height: 1.4;
+    }
+    .kicker {
+      margin-top: 0.25rem;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+    .intro {
+      margin-top: 0.5rem;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+      margin-top: 1.5rem;
+      padding: 0 1rem;
+    }
+    .card {
+      margin-bottom: 1rem;
+      padding: 1rem 0 1.5rem;
+      border-radius: 1rem;
+    }
+    .note {
+      margin-top: 0.4rem;
+    }
+    .org,
+    .org + .org {
+      margin-top: 1.5rem;
+    }
+    .logo {
+      height: calc(var(--h) / 18 * 1rem);
+    }
+    .stand-in {
+      font-size: 1.1rem;
+    }
+    .org-name {
+      font-size: 1.3rem;
+      line-height: 1.3;
+    }
+    .blurb {
+      margin-top: 0.75rem;
+    }
+    .donate {
+      width: auto;
+      height: auto;
+      margin-top: 0.9rem;
+      padding: 0.45rem 1.1rem;
+      border-width: 3px;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+  }
+</style>

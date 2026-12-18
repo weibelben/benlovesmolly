@@ -44,7 +44,7 @@ fonts:
 # src/assets/<page>/, replacing what was there so deleted photos go too. The
 # Docker build copies them itself. Keep in step with web/Dockerfile.
 PRIVATE := configs/benlovesmolly-private
-PHOTO_DIRS := Home:home BridalParty:bridal-party OurStory:our-story Logistics:logistics Registry:registry
+PHOTO_DIRS := Home:home BridalParty:bridal-party OurStory:our-story Logistics:logistics Donations:donations
 photos:
 	@for pair in $(PHOTO_DIRS); do \
 		src=$(PRIVATE)/$${pair%%:*}; dest=$(WEB_DIR)/src/assets/$${pair##*:}; \

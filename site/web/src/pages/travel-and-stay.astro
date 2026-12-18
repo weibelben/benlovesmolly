@@ -1,0 +1,496 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Lines from '../components/Lines.astro';
+import { travel } from '../data/wedding.js';
+import '@fontsource/gelasio/400.css';
+import '@fontsource/gelasio/400-italic.css';
+import '@fontsource/gelasio/700.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/700.css';
+
+// Every image in src/assets/logistics/, keyed by file name.
+const files = import.meta.glob('../assets/logistics/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}', { eager: true, import: 'default' });
+const images = Object.fromEntries(Object.entries(files).map(([path, image]) => [path.split('/').pop(), image]));
+
+// A wavy edge 1080 wide, rising and dipping 25.7 units every 180, filled from
+// it down to `depth`. `startHigh` puts the crests at the sides; `dy` moves it
+// down.
+const edge = (startHigh, dy, depth) => {
+  const lo = 25.7 + dy, hi = dy;
+  const [a, b] = startHigh ? [hi, lo] : [lo, hi];
+  let d = `M0 ${depth} V${a}`;
+  for (let x = 0; x < 1080; x += 360) d += ` C${x + 90} ${a} ${x + 90} ${b} ${x + 180} ${b} C${x + 270} ${b} ${x + 270} ${a} ${x + 360} ${a}`;
+  return `${d} V${depth} Z`;
+};
+// The same edge filled from the top down to it.
+const edgeAbove = (startHigh, dy) => {
+  const lo = 25.7 + dy, hi = dy;
+  const [a, b] = startHigh ? [hi, lo] : [lo, hi];
+  let d = `M0 0 V${a}`;
+  for (let x = 0; x < 1080; x += 360) d += ` C${x + 90} ${a} ${x + 90} ${b} ${x + 180} ${b} C${x + 270} ${b} ${x + 270} ${a} ${x + 360} ${a}`;
+  return `${d} V0 Z`;
+};
+
+// Each line is placed by its baseline, as in the mockup. For each kind of
+// block, how far its first baseline sits below its top and its last baseline
+// above its bottom, in mockup units (measured from the styles below).
+const metrics = {
+  title: [28.5, 11.5],
+  sub: [18.75, 5.25],
+  heading: [24, 6],
+  label: [15, 5],
+  text: [15, 6.7],
+  italic: [15, 6.7],
+  route: [16.5, 5.5],
+  button: [22.84, 14.66],
+};
+// The mockup's space from one block's last baseline to the next one's first,
+// by the kinds of the two.
+const gaps = {
+  'title sub': 49.4, 'title heading': 54.4, 'title text': 46.5,
+  'sub text': 28, 'heading text': 29, 'label text': 26.7, 'route text': 30.6, 'button text': 40.2,
+  'text sub': 59.5, 'italic sub': 59.6,
+  'text heading': 64.1, 'italic heading': 64.1,
+  'text label': 29.2, 'italic label': 29, 'heading label': 35.9,
+  'label italic': 22.4,
+  'heading button': 41, 'label button': 35.4,
+  'text route': 29, 'route route': 26,
+};
+// From the last baseline to the wavy line, and from its top to the next title.
+const toLine = 42;
+const lineToTitle = 93.5;
+const lineHeight = 25.7 + 10.5;
+// The first title's baseline below where the blue starts at the sides.
+const firstTitle = 56.8;
+
+const kindOf = (block) => Object.keys(block)[0];
+const margin = (prev, kind) => gaps[`${prev} ${kind}`] - metrics[prev][1] - metrics[kind][0];
+const sections = travel.sections.map((section, i) => {
+  let prev = 'title';
+  const blocks = section.blocks.map((block) => {
+    const kind = kindOf(block);
+    const item = { kind, value: block[kind], margin: margin(prev, kind) };
+    prev = kind;
+    return item;
+  });
+  return {
+    ...section,
+    titleMargin: (i === 0 ? firstTitle : lineToTitle - lineHeight) - metrics.title[0],
+    blocks,
+    lineMargin: toLine - metrics[prev][1],
+    // The wavy lines alternate, starting with crests at the sides.
+    lineHigh: i % 2 === 0,
+  };
+});
+const last = sections.length - 1;
+const button = (url) => ({ href: url, target: url.startsWith('http') ? '_blank' : undefined });
+---
+<Base title="Travel & Stay" overlay footerUnder={36.5}>
+  <div class="travel">
+    <!-- Coordinates are the mockup's: 1080 wide, the photo window 637 tall. -->
+    <header class="hero">
+      <div class="stage">
+        <Photo src={images[travel.photo]} alt={travel.alt} ratio={null} sizes="100vw" />
+      </div>
+      <svg class="lettering" viewBox="0 0 1080 637" aria-hidden="true">
+        <text class="big" x="9.8" y="154.1">{travel.title[0]}</text>
+        <text class="and" x="164.3" y="197.1">{travel.title[1]}</text>
+        <text class="big" x="8.8" y="277.5">{travel.title[2]}</text>
+      </svg>
+      <h1 class="visually-hidden">{travel.title.join(' ')}</h1>
+      <!-- Waves up over the bottom of the photo: a steel line, then blue. -->
+      <svg class="wave top" viewBox="0 0 1080 37" preserveAspectRatio="none" aria-hidden="true">
+        <path class="line" d={edge(false, 0, 37)} />
+        <path d={edge(false, 10.8, 37)} />
+      </svg>
+    </header>
+
+    <div class="page">
+      {sections.map((section, i) => (
+        <section class="part">
+          <h2 class="title" style={`margin-top: calc(${section.titleMargin} * var(--u))`}>{section.title}</h2>
+          {section.blocks.map(({ kind, value, margin }) => {
+            const style = `margin-top: calc(${margin} * var(--u))`;
+            return kind === 'sub' ? <h3 class="sub" style={style}>{value}</h3>
+              : kind === 'heading' ? <h3 class="heading" style={style}>{value}</h3>
+              : kind === 'label' ? <h4 class="label" style={style}>{value}</h4>
+              : kind === 'text' ? <p class="text" style={style}><Lines text={value} /></p>
+              : kind === 'italic' ? <p class="italic" style={style}><Lines text={value} /></p>
+              : kind === 'route' ? <p class="route" style={style}><Lines text={value} /></p>
+              : <a class="site-button" style={style} {...button(value)} rel="noopener">Website</a>;
+          })}
+          {i < last && (
+            <svg class="wavy" style={`margin-top: calc(${section.lineMargin} * var(--u))`} viewBox={`0 0 1080 ${lineHeight}`} preserveAspectRatio="none" aria-hidden="true">
+              <path class="line" d={edge(section.lineHigh, 0, lineHeight)} />
+              <path d={edge(section.lineHigh, 10.5, lineHeight)} />
+            </svg>
+          )}
+        </section>
+      ))}
+
+      <!-- A card per place: the first down the left, the rest beside it. -->
+      <div class="places" style={`margin-top: calc(${41.95 - metrics.text[1]} * var(--u))`}>
+        {travel.places.map((place, i) => (
+          <section class:list={['place', { tall: i === 0 }]}>
+            <h3 class="place-name">{place.name}</h3>
+            {place.sections.map((part) => (
+              <div class:list={['group', { small: part.small }]}>
+                <h4 class="group-title">{part.title}</h4>
+                {part.spots.map((spot) => (
+                  <div class="spot">
+                    <h5 class="spot-name">{spot.name}</h5>
+                    <p class="detail">{spot.detail}</p>
+                    <p class="about"><Lines text={spot.text} /></p>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <!-- Waves down over the footer's photo, with a steel line under it. -->
+      <svg class="wave bottom" viewBox="0 0 1080 36.5" preserveAspectRatio="none" aria-hidden="true">
+        <path class="line" d={edgeAbove(true, 10.8)} />
+        <path d={edgeAbove(true, 0)} />
+      </svg>
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* Measured in mockup units: 1u is 1/1080 of the page width. */
+  .travel {
+    --sky: #94b7cd;
+    --steel: #7095b6;
+    --blue: #366792;
+    --navy: #234057;
+    --olive: #4e5417;
+    --citron: #c5cc84;
+    --pale: #e3e2b3;
+    --cream: #fffcf0;
+    --plum: #740d48;
+    --rose: #af5f8d;
+    --mauve: #b58ba5;
+    container-type: inline-size;
+  }
+  .hero,
+  .page {
+    --u: calc(100cqw / 1080);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The photo, as wide as the page with its top 5.89 above the window's,
+     cropped by the window. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1080 / 637;
+  }
+  .stage {
+    position: absolute;
+    top: calc(-5.89 * var(--u));
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1600 / 1067;
+  }
+  .stage :global(.photo) {
+    width: 100%;
+    height: 100%;
+  }
+  .lettering {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Le Studio Nocturne', cursive;
+    fill: var(--olive);
+    pointer-events: none;
+  }
+  .lettering .big {
+    font-size: 70px;
+  }
+  .lettering .and {
+    font-size: 25.2px;
+  }
+  .wave {
+    position: absolute;
+    left: 0;
+    display: block;
+    width: 100%;
+    fill: var(--sky);
+  }
+  .wave .line,
+  .wavy .line {
+    fill: var(--steel);
+  }
+  .wave.top {
+    bottom: 0;
+    height: calc(37 * var(--u));
+  }
+  .wave.bottom {
+    top: calc(100% - 1px);
+    height: calc(36.5 * var(--u));
+  }
+
+  /* The blue page under the photo, its writing centred. */
+  .page {
+    position: relative;
+    z-index: 1;
+    display: flow-root;
+    padding-bottom: calc(56.5 * var(--u));
+    background: var(--sky);
+    color: var(--cream);
+    text-align: center;
+  }
+  .part > * {
+    margin-bottom: 0;
+  }
+  .title {
+    margin-bottom: 0;
+    font-family: 'Le Studio Nocturne', cursive;
+    font-size: calc(30 * var(--u));
+    font-weight: 400;
+    line-height: calc(40 * var(--u));
+    color: var(--navy);
+  }
+  .sub,
+  .heading,
+  .label,
+  .route {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+  .sub {
+    font-size: calc(19 * var(--u));
+    line-height: calc(24 * var(--u));
+    color: var(--blue);
+    text-transform: uppercase;
+  }
+  .heading {
+    font-size: calc(25 * var(--u));
+    line-height: calc(30 * var(--u));
+    color: var(--blue);
+  }
+  .label {
+    font-size: calc(15 * var(--u));
+    line-height: calc(20 * var(--u));
+    color: var(--navy);
+    text-transform: uppercase;
+  }
+  .text,
+  .italic {
+    font-family: 'Gelasio', serif;
+    font-size: calc(16 * var(--u));
+    line-height: calc(21.7 * var(--u));
+  }
+  .italic {
+    font-style: italic;
+  }
+  /* A bus route: the places bold, the rest regular. */
+  .route {
+    font-size: calc(15.55 * var(--u));
+    font-weight: 500;
+    line-height: calc(22 * var(--u));
+    color: var(--navy);
+  }
+  .route :global(strong) {
+    font-weight: 700;
+  }
+  .site-button {
+    display: block;
+    box-sizing: border-box;
+    width: calc(89.25 * var(--u));
+    height: calc(37.5 * var(--u));
+    margin-right: auto;
+    margin-left: auto;
+    padding-top: calc(5.6 * var(--u));
+    border: calc(3 * var(--u)) solid var(--pale);
+    background: var(--citron);
+    font-family: 'Montserrat', sans-serif;
+    font-size: calc(14.3 * var(--u));
+    font-weight: 500;
+    line-height: calc(20 * var(--u));
+    color: var(--olive);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .site-button:hover,
+  .site-button:focus-visible {
+    background: var(--pale);
+  }
+  .wavy {
+    display: block;
+    width: 100%;
+    height: calc(36.2 * var(--u));
+    fill: var(--sky);
+  }
+
+  /* The Things to Do cards: two columns, the first card down the left and
+     the rest stacked on the right, each at least as tall as in the mockup. */
+  .places {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+    gap: calc(23.25 * var(--u)) calc(108 * var(--u));
+    padding: 0 calc(108 * var(--u));
+  }
+  .place {
+    min-height: calc(403.5 * var(--u));
+    padding: calc(28.6 * var(--u)) 0 calc(40 * var(--u));
+    border-radius: calc(18 * var(--u));
+    background: var(--plum);
+  }
+  .place.tall {
+    grid-row: span 3;
+  }
+  .place-name {
+    margin: 0;
+    font-family: 'Le Studio Nocturne', cursive;
+    font-size: calc(30 * var(--u));
+    font-weight: 400;
+    line-height: calc(40 * var(--u));
+    color: var(--rose);
+  }
+  .group-title {
+    margin: calc(13.7 * var(--u)) 0 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: calc(23.6 * var(--u));
+    font-weight: 700;
+    line-height: calc(28 * var(--u));
+    color: var(--mauve);
+    text-transform: uppercase;
+  }
+  .group + .group .group-title {
+    margin-top: calc(37.4 * var(--u));
+  }
+  .spot-name {
+    margin: calc(8.4 * var(--u)) 0 0;
+    font-family: 'Gelasio', serif;
+    font-size: calc(16 * var(--u));
+    font-weight: 700;
+    line-height: calc(20 * var(--u));
+    color: #fff;
+  }
+  .spot + .spot .spot-name {
+    margin-top: calc(10.5 * var(--u));
+  }
+  .detail,
+  .about {
+    margin: 0;
+    font-family: 'Gelasio', serif;
+    font-size: calc(14 * var(--u));
+    line-height: calc(19.5 * var(--u));
+  }
+  .detail {
+    margin-top: calc(-0.5 * var(--u));
+    font-style: italic;
+    color: var(--mauve);
+  }
+  .about {
+    margin-top: calc(0 * var(--u));
+    color: #fff;
+  }
+  .small .detail,
+  .small .about {
+    font-size: calc(12 * var(--u));
+    line-height: calc(16.5 * var(--u));
+  }
+  .small .detail {
+    margin-top: calc(-0.6 * var(--u));
+  }
+  .small .about {
+    margin-top: calc(0 * var(--u));
+  }
+  .small .spot + .spot .spot-name {
+    margin-top: calc(10.7 * var(--u));
+  }
+
+  /* On a phone the text is big enough to read and wraps to fit, and the cards
+     stack. */
+  @media (max-width: 700px) {
+    /* Its margin is set on the element, in mockup units, too small here. */
+    .part:first-child .title {
+      margin-top: 1.5rem !important;
+    }
+    .title,
+    .place-name {
+      font-size: 1.9rem;
+      line-height: 1.4;
+    }
+    .sub {
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+    .heading {
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+    .label,
+    .route {
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+    .text,
+    .italic,
+    .about,
+    .detail,
+    .small .about,
+    .small .detail {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .spot-name {
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .group-title {
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+    .text,
+    .italic,
+    .route,
+    .about {
+      padding: 0 1rem;
+    }
+    .text :global(br),
+    .about :global(br) {
+      display: none;
+    }
+    .text :global(.line:not(:last-child))::after,
+    .about :global(.line:not(:last-child))::after {
+      content: ' ';
+    }
+    .site-button {
+      width: auto;
+      height: auto;
+      display: table;
+      padding: 0.45rem 1.1rem;
+      border-width: 3px;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+    .places {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 0 1rem;
+    }
+    .place.tall {
+      grid-row: auto;
+    }
+    .place {
+      min-height: 0;
+      padding: 1rem 1rem 1.5rem;
+      border-radius: 1rem;
+    }
+  }
+</style>
