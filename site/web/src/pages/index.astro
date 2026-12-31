@@ -8,6 +8,8 @@ import '@fontsource/gelasio/400.css';
 import '@fontsource/gelasio/400-italic.css';
 import '@fontsource/gelasio/700.css';
 import '@fontsource/jost/600.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
 
 // Every image in src/assets/home/, keyed by file name.
 const files = import.meta.glob('../assets/home/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}', { eager: true, import: 'default' });
@@ -35,18 +37,17 @@ const boxes = schedule.flatMap(({ date, theme, venues }) =>
     : [{ theme, date }, ...venues.map((venue) => ({ theme, venue }))],
 );
 // Where each box sits, in mockup units from the top of the photo: left, top,
-// width and height. Then, baseline to baseline, the space above the first
-// event's name and above each attire or note, which the mockup varies a little.
+// width and height.
 const places = [
-  [190.6, 33.4, 698.8, 364.3, 49.1, 41.1],
-  [108.2, 420.2, 863.8, 96.4],
-  [108.2, 539.1, 312.9, 272.5, 44.9, 37.3],
-  [653.5, 1021.3, 318.3, 369.3, 49.1, 37.3],
-  [190.6, 1412.6, 698.6, 272.2, 45.4, 37.3],
+  [175.5, 30.1, 729.2, 328.1],
+  [175.5, 396, 729.4, 96.4],
+  [175.5, 529.5, 313.9, 261.7],
+  [591.3, 1085.25, 313.4, 348.9],
+  [175.5, 1471.2, 729, 218.2],
 ];
 const place = (i) => {
-  const [x, y, w, h, lead = 45.4, gap = 37.3] = places[i] ?? [];
-  return x === undefined ? undefined : `--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}; --lead: ${lead}; --gap: ${gap}`;
+  const [x, y, w, h] = places[i] ?? [];
+  return x === undefined ? undefined : `--x: ${x}; --y: ${y}; --w: ${w}; --h: ${h}`;
 };
 ---
 <Base overlay footerUnder={36.5}>
@@ -118,12 +119,11 @@ const place = (i) => {
       <!-- Why we're both becoming Mosses, in a box of its own. -->
       <section class="name-note">
         <h2>
-          <svg viewBox="0 0 966.8 195" role="img" aria-label={`${nameNote.heading}: ${nameNote.title}`}>
-            <text class="heading" x="371.4" y="40.7" textLength="222.6" lengthAdjust="spacing">{nameNote.heading}</text>
-            <text class="title" x="122.4" y="146.4">{nameNote.title}</text>
+          <svg viewBox="0 0 966.8 174" role="img" aria-label={nameNote.title}>
+            <text x="111.9" y="137.4">{nameNote.title}</text>
           </svg>
         </h2>
-        <p><Lines text={nameNote.text} /></p>
+        {nameNote.text.map((para) => <p><Lines text={para} /></p>)}
       </section>
 
       <!-- Waves down over the footer's photo, with a citron line under it. -->
@@ -240,9 +240,9 @@ const place = (i) => {
   }
 
   /* The photo, inset at the sides, with each box placed over it as in the
-     mockup. Inside a box the lines are spaced baseline to baseline: each
-     margin is that space less the line boxes' parts above and below their
-     baselines (half the line height, plus or minus the font's offset). */
+     mockup. Inside a box the lines are spaced baseline to baseline as in the
+     mockup, the same in every box: each margin is that space less the line
+     boxes' parts above and below their baselines. */
   .schedule {
     position: relative;
     height: calc(1719 * var(--u));
@@ -286,12 +286,12 @@ const place = (i) => {
     top: calc(var(--y) * var(--u));
     width: calc(var(--w) * var(--u));
     height: calc(var(--h) * var(--u));
-    padding-top: calc(17 * var(--u));
+    padding-top: calc(21.1 * var(--u));
     border-radius: calc(18.7 * var(--u));
     background: color-mix(in srgb, var(--bg) 90%, transparent);
   }
   .box:has(.day) {
-    padding-top: calc(28 * var(--u));
+    padding-top: calc(28.1 * var(--u));
   }
   .green {
     --bg: #c5cc84;
@@ -326,46 +326,43 @@ const place = (i) => {
   }
   .venue,
   .event {
-    font-family: 'Jost', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.055em;
+    font-family: 'Montserrat', sans-serif;
   }
   .venue {
-    font-size: calc(20.3 * var(--u));
-    line-height: calc(26 * var(--u));
+    font-size: calc(18 * var(--u));
+    font-weight: 600;
+    line-height: calc(22 * var(--u));
   }
   .day + .venue {
-    margin-top: calc(18.7 * var(--u));
+    margin-top: calc(19.2 * var(--u));
   }
   .event {
-    margin-top: calc(16 * var(--u));
-    font-size: calc(24 * var(--u));
-    line-height: calc(30 * var(--u));
+    margin-top: calc(16.3 * var(--u));
+    font-size: calc(22.1 * var(--u));
+    font-weight: 700;
+    line-height: calc(28 * var(--u));
     color: var(--ink);
     text-transform: uppercase;
-  }
-  .address + .event {
-    margin-top: calc((var(--lead) - 29.41) * var(--u));
   }
   .address,
   .time,
   .attire,
   .note {
     font-family: 'Gelasio', serif;
-    font-size: calc(16 * var(--u));
-    line-height: calc(21.7 * var(--u));
+    font-size: calc(14 * var(--u));
+    line-height: calc(19.5 * var(--u));
   }
   .address {
-    margin-top: calc(2.6 * var(--u));
+    margin-top: calc(2.45 * var(--u));
     font-style: italic;
   }
   .time {
-    margin-top: calc(3.1 * var(--u));
+    margin-top: calc(2.1 * var(--u));
     color: var(--time);
   }
   .attire,
   .note {
-    margin-top: calc((var(--gap) - 21.7) * var(--u));
+    margin-top: calc(15.9 * var(--u));
   }
   .attire {
     font-weight: 700;
@@ -374,15 +371,16 @@ const place = (i) => {
     font-style: italic;
   }
 
-  /* The note on our name: the heading and title drawn like the place above,
-     then the text, its first baseline 220.9u from the box's top and its last
-     27.2u from the bottom. Gelasio's line box puts the baseline 0.98em down
-     from its top here, and leaves 0.39em below it. */
+  /* The note on our name: the title drawn like the place above, then the
+     text, its first baseline 210.6u from the box's top, the bold last
+     paragraph's 77u below the first's last, and that 41u from the bottom.
+     Gelasio's line box here puts the baseline 15.53u down from its top and
+     leaves 6.17u below it. */
   .name-note {
     margin: calc(37 * var(--u)) calc(56.6 * var(--u)) 0 calc(56.3 * var(--u));
-    padding: 0 calc(20 * var(--u)) calc(20.1 * var(--u));
+    padding: 0 calc(20 * var(--u)) calc(34.33 * var(--u));
     border-radius: calc(18.7 * var(--u));
-    background: var(--citron);
+    background: var(--moss);
     color: var(--cream);
     text-align: center;
   }
@@ -399,18 +397,14 @@ const place = (i) => {
     font-weight: 400;
     fill: var(--olive);
   }
-  .name-note .heading {
-    font-family: 'Jost', sans-serif;
-    font-weight: 500;
-    font-size: 19.2px;
-    text-transform: uppercase;
-    fill: var(--moss);
-  }
   .name-note p {
-    margin: calc(8.25 * var(--u)) 0 0;
+    margin: calc(21.57 * var(--u)) 0 0;
     font-family: 'Gelasio', serif;
-    font-size: calc(18 * var(--u));
-    line-height: calc(24.75 * var(--u));
+    font-size: calc(16 * var(--u));
+    line-height: calc(21.7 * var(--u));
+  }
+  .name-note p + p {
+    margin-top: calc(55.3 * var(--u));
   }
 
   /* On a phone the boxes stack down the photo, with text big enough to read,

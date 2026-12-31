@@ -2,7 +2,7 @@ COMPOSE := docker compose -f site/compose.yaml
 API_DIR := site/api
 WEB_DIR := site/web
 
-.PHONY: up down build deploy deploy-web restart-api update-invitees update-submodules fonts photos dev dev-api logs ps test psql
+.PHONY: up down build deploy deploy-web restart-api update-invitees update-submodules fonts photos dev dev-api logs ps test psql firewall check-firewall
 
 up:
 	$(COMPOSE) up -d
@@ -44,7 +44,7 @@ fonts:
 # src/assets/<page>/, replacing what was there so deleted photos go too. The
 # Docker build copies them itself. Keep in step with web/Dockerfile.
 PRIVATE := configs/benlovesmolly-private
-PHOTO_DIRS := Home:home BridalParty:bridal-party OurStory:our-story Logistics:logistics Registry:registry
+PHOTO_DIRS := Home:home BridalParty:bridal-party OurStory:our-story Logistics:logistics Donations:donations
 photos:
 	@for pair in $(PHOTO_DIRS); do \
 		src=$(PRIVATE)/$${pair%%:*}; dest=$(WEB_DIR)/src/assets/$${pair##*:}; \
@@ -63,6 +63,20 @@ dev-api:
 	set -a && . site/.env && cd $(API_DIR) && \
 	DATABASE_URL="postgres://benw:$$POSTGRES_PASSWORD@localhost:5433/benlovesmolly?sslmode=disable" \
 	INVITEES_CSV=../../configs/invitees-example.csv go run .
+
+# Install (or update) the rules keeping the containers off this host and private
+# networks, now and on every boot. Asks for sudo.
+FIREWALL := benlovesmolly-firewall
+firewall:
+	sudo install -m 644 site/firewall/$(FIREWALL).nft /etc/$(FIREWALL).nft
+	sudo install -m 644 site/firewall/$(FIREWALL).service /etc/systemd/system/$(FIREWALL).service
+	sudo systemctl daemon-reload
+	sudo systemctl enable $(FIREWALL)
+	sudo systemctl reload-or-restart $(FIREWALL)
+
+# Check from inside the web container that the rules are working.
+check-firewall:
+	site/firewall/check.sh
 
 logs:
 	$(COMPOSE) logs -f --tail 50 $(s)

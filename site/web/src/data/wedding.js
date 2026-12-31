@@ -42,19 +42,19 @@ export const home = {
 };
 
 // Below the schedule on the home page, a note on why we're both becoming
-// Mosses. The text is a list of lines, broken where the mockup breaks them;
-// **double stars** make words bold and *single stars* italic.
+// Mosses. The text is a list of paragraphs, each a list of lines broken where
+// the mockup breaks them; **double stars** make words bold and *single stars*
+// italic.
 export const nameNote = {
-  heading: 'A note on our name',
-  title: 'The Moss Family',
+  title: 'The Moss Wedding',
   text: [
-    'We are both changing our last names to Moss. Eight years in, we love each other deeply and know we want to',
-    'spend our lives together. We view our wedding as a way to celebrate this with our people and mark the formal',
-    'beginning of our family. An important part of this for us is a shared, family name to connect us. Though',
-    'Kehoe and Weibel are maybe the obvious choices, Ben is not *just* becoming a Kehoe, and Molly is not *just*',
-    'becoming a Weibel. **We are creating something new.** We made a list of all of our family names—and',
-    'some of Ben’s favorite ancient Rome-inspired suggestions—and chose the one that felt the most like us.',
-    'Moss connects us to Cranberry, it reminds us of our shared love of the outdoors, and it just felt right.',
+    [
+      'An important part of getting married for us is a shared, family name to connect us. Though Kehoe and',
+      'Weibel are maybe the obvious choices, Ben is not *just* becoming a Kehoe, and Molly is not *just* becoming a',
+      'Weibel. So we made a long list of all of our family names—and some of Ben’s favorite ancient Rome-inspired',
+      'suggestions—and chose the one that felt the most like us.',
+    ],
+    ['**Moss connects us to Cranberry, it reminds us of our shared love of the outdoors, and it just felt right.**'],
   ],
 };
 
@@ -73,12 +73,12 @@ export const schedule = [
         events: [
           {
             name: 'Welcome Dinner',
-            time: '7:00 – 9:00 p.m.',
+            time: 'Time TBA',
             attire: 'Dressy Casual Attire',
             note: [
-              'There will be delicious food & drinks and some amazing speeches. For guests staying',
-              'off island, please take the 6:00 p.m. Beal & Bunker ferry from Northeast Harbor to the',
-              'islands. The late boat will pick you up on the island at 9:15 p.m. and bring you back.',
+              'Guaranteed: delicious food & drinks and some amazing speeches!!',
+              'For guests staying off-island, we will be in touch with details about boats to',
+              'transport you to and from Northeast Harbor and the island.',
             ],
           },
         ],
@@ -97,7 +97,7 @@ export const schedule = [
             name: 'Wedding Ceremony',
             time: '3:30 – 4:30 p.m.',
             attire: 'Garden Cocktail Attire',
-            note: ['Following the ceremony, we will have a', 'toast and enjoy a moment in the garden.'],
+            note: ['Following the ceremony, we will have a toast', 'and enjoy a moment in the garden.'],
           },
         ],
       },
@@ -108,12 +108,12 @@ export const schedule = [
           {
             name: 'Cocktail Hour',
             time: '5:00 – 6:00 p.m.',
-            note: ['Arrive at The Dock to enjoy drinks', 'and hors d’oeuvres prior to dinner.'],
+            note: ['Arrive at The Dock to enjoy drinks and', 'hors d’oeuvres prior to dinner.'],
           },
           {
             name: 'Dinner & Dancing',
             time: '6:00 – 10:00 p.m.',
-            note: ['Boats will bring guests back to the', 'island and Northeast Harbor.'],
+            note: ['Boats will bring guests back to the island', 'and Northeast Harbor.'],
           },
         ],
       },
@@ -128,9 +128,8 @@ export const schedule = [
         address: ['35 Cranberry Road, Cranberry Island, ME 04625'],
         events: [
           {
-            name: 'Send Off',
+            name: 'Send Off Brunch',
             time: '10:30 – 1:00 p.m.',
-            note: ['Relax, eat some food, and say your goodbyes!'],
           },
         ],
       },
@@ -141,57 +140,387 @@ export const schedule = [
 // Every RSVP button on the site points here.
 export const rsvpUrl = '/rsvp/';
 
-export const hotelBlocks = [
-  {
-    name: '[Hotel Name]',
-    address: '[Street Address, City, ST ZIP]',
-    details: '[Group rate and booking deadline.]',
-    url: '#',
-  },
-  {
-    name: '[Hotel Name]',
-    address: '[Street Address, City, ST ZIP]',
-    details: '[Group rate and booking deadline.]',
-    url: '#',
-  },
-];
+// The Travel & Stay page: a photo from src/assets/logistics/ with the title
+// over it, then sections between wavy lines, each a script title and a run of
+// blocks, one kind each:
+//   sub      a small blue heading, in capitals
+//   heading  a larger blue heading
+//   label    a small navy heading, in capitals
+//   text     lines of plain text; **double stars** bold, *single stars* italic
+//   italic   lines of italic text, such as an address or phone number
+//   route    a navy line, as for a bus route; **double stars** bold
+//   button   a Website button linking to `button` ('#' until it's filled in)
+// Lines are broken where the mockup breaks them.
+// Then Things to Do: a card per place, each with sections of spots. A spot has
+// its name, a detail in italics (hours or how far it is) and lines of text.
+// `small` sets a section's detail and text smaller, as for the beaches.
+export const travel = {
+  photo: 'PorchHouse.jpg',
+  alt: 'Ben and Molly in front of a shingled house with a wide white porch.',
+  title: ['Travel', 'and', 'Stay'],
+  sections: [
+    {
+      title: 'A Note About the Weekend',
+      blocks: [
+        { sub: 'Getting to Cranberry' },
+        {
+          text: [
+            'Great Cranberry Island is located off the coast of Mount Desert Island (MDI). To get to Cranberry, you',
+            'take a boat from Northeast Harbor. Below you will find information about boats we have scheduled',
+            'specifically for the wedding events. However, if you are staying on the island for the weekend, you will',
+            'need to catch a Beal & Bunker ferry from Northeast for your initial arrival and departure.',
+          ],
+        },
+        { label: 'Route to Beal & Bunker Inc.' },
+        { italic: ['18 Harbor Drive, Northeast Harbor, ME 04662'] },
+        { sub: 'Getting around MDI' },
+        {
+          text: [
+            'Uber and Lyft are not available on MDI. If you are staying off-island (AKA not on Cranberry), we',
+            'suggest that you rent a car for easy transportation to and from Northeast for all wedding events. If you',
+            'are staying on-island and prefer not to rent a car, you can arrange ahead for a taxi to pick you up and',
+            'drop you off at the airport. Please keep this in mind as you book your travel. We encourage you to',
+            'coordinate rental cars with other guests, and are happy to help facilitate this—just reach out to us.',
+          ],
+        },
+        { sub: 'Boats for the wedding' },
+        { text: ['Details TBA!!'] },
+      ],
+    },
+    {
+      title: 'Airports',
+      blocks: [
+        { heading: 'Bangor International Airport (BGR)' },
+        { text: ['Bangor Airport is the closest major airport. It is about 1 hour 15 minutes from Northeast Harbor.'] },
+        { heading: 'Hancock County–Bar Harbor Airport (BHB)' },
+        { text: ['Bar Harbor Airport is the closest airport, albeit smaller. It is about 20 minutes from Northeast Harbor.'] },
+        { heading: 'Boston Logan International Airport (BOS)' },
+        { text: ['Boston is far; however, from there, you can catch the Concord Coach bus for transportation to Bangor.'] },
+      ],
+    },
+    {
+      title: 'Ground Transportation',
+      blocks: [
+        { heading: 'Taxis' },
+        {
+          text: [
+            'Say it with me: There is no Uber or Lyft on MDI !! All of these recs are straight from Katy Kehoe’s',
+            'contacts, but the first three are her go-tos. **Some only accept cash, confirm with them!**',
+          ],
+        },
+        { label: 'Allen – Bangor Taxi' },
+        { italic: ['1 (207) 356-1737'] },
+        { label: 'Steve – Bangor Taxi' },
+        { italic: ['1 (207) 974-7499'] },
+        { label: 'Kenny Carr – Bangor Taxi' },
+        { italic: ['1 (207) 659-5878'] },
+        { label: 'Dick – Bangor Taxi' },
+        { italic: ['1 (207) 942-6403'] },
+        { label: 'Bangor Airport Taxi Service' },
+        { italic: ['1 (207) 990-4222', 'bangorairporttaxiservice@gmail.com'] },
+        { label: 'Moe’s Taxi – MDI Taxi' },
+        { italic: ['1 (207) 266-1478', 'NOTE: This taxi services BHB and MDI, but not BGR or Bangor at all.'] },
+        { heading: 'Concord Coach Lines' },
+        { button: 'https://concordcoachlines.com/' },
+        { text: ['If you are coming from Portland or Boston you have the option to take the Concord Coach to Bangor.'] },
+        { route: '**PORTLAND** to **BANGOR**, DIRECT, 2 HR 15 MIN, $32' },
+        { route: '**BOSTON** to **BANGOR**, TRANSFER, 4 HR 50 MIN, $56' },
+        { text: ['Reminder: From Bangor you will need to arrange ahead for a taxi to take you to Northeast Harbor.'] },
+        { heading: 'Northeast Harbor Parking' },
+        { label: 'Free daytime parking' },
+        {
+          text: [
+            'You can park for free during the day in Northeast Harbor below Harbor Drive. If you are near a set of',
+            'tennis courts or the town dock, you’re golden. You cannot park in these areas overnight. You cannot',
+            'park near the private docks at any time, as those spots are reserved for slip holders.',
+          ],
+        },
+        { label: 'Paid overnight parking' },
+        { button: 'https://www.bhmdpoliceme.gov/mount-desert-parking.html' },
+        {
+          text: [
+            'You can park overnight near the Town Office and Fire Dept. at *21 Sea Street* for $10 per night. Please',
+            'navigate to the website linked above for additional details and to ensure you park in the correct zones.',
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Where to Stay',
+      blocks: [
+        { heading: 'Cranberry Island' },
+        {
+          text: [
+            'Ben and Molly will be coordinating all housing on the island. On your RSVP, you can indicate if you',
+            'have a preference for staying on Cranberry, and we will work hard to accommodate that preference.',
+            'You will hear from us either way, and we will share housing details if you will be staying on-island.',
+          ],
+        },
+        { heading: 'Kimball Terrace Inn' },
+        { button: 'https://www.kimballterraceinn.com/' },
+        {
+          text: [
+            'The Kimball Terrace is located in Northeast Harbor, a 1-minute walk from the docks, making this the',
+            'most convenient off-island option. You would not need a rental car unless you plan to explore Acadia.',
+          ],
+        },
+        { heading: 'Harbourside Inn' },
+        { button: 'https://www.harboursideinn.com/' },
+        {
+          text: [
+            'The Harbourside is a teeny inn in Northeast Harbor, a 12-minute walk or 2-minute drive from the',
+            'docks. There is a 3-night minimum at this Inn.',
+          ],
+        },
+        { heading: 'The Asticou Hotel' },
+        { button: 'https://www.asticou.com/' },
+        { text: ['The Asticou is a 5-star hotel in Northeast Harbor, a 30-minute walk or 5-minute drive from the docks.'] },
+      ],
+    },
+    {
+      title: 'Things to Do',
+      blocks: [
+        {
+          text: [
+            'We try to never leave Cranberry once we arrive on MDI. So if you want to experience Maine through',
+            'our eyes we suggest maximizing your time on Cranberry. If you’re staying off-island though, it may',
+            'make more sense to explore MDI and Acadia National Park — they won’t disappoint.',
+          ],
+        },
+      ],
+    },
+  ],
+  // The Things to Do cards: the first in a column of its own, the rest
+  // stacked beside it.
+  places: [
+    {
+      name: 'Cranberry Island',
+      sections: [
+        {
+          title: 'Food',
+          spots: [
+            { name: 'Cranberry General Store', detail: 'Open: Monday–Saturday from 7 a.m. – 4 p.m.', text: ['Deli sandwiches made by Holly 11 a.m. – 2 p.m.'] },
+            { name: 'Hitty’s Café', detail: 'Open: Tuesday–Sunday from 10 a.m. – 4 p.m.', text: ['Yummy lunch options made by Debbie'] },
+          ],
+        },
+        {
+          title: 'Beaches',
+          small: true,
+          spots: [
+            {
+              name: 'Preble Cove',
+              detail: '1 mile / 20 min walk from the dock',
+              text: [
+                'Go to Preble at low tide you will be at the only sandy beach on the',
+                'island! Walk down the unpaved road next to the tennis court and',
+                'follow the signs for the trail on your right. This is our favorite.',
+              ],
+            },
+            {
+              name: 'Flat Rock',
+              detail: '1.3 mile / 30 min walk from the dock',
+              text: [
+                'You’ll need your map for this one! From the Cranberry Road, turn on',
+                'Harding Point (across from the tennis court) and eventually turn',
+                'onto Jimmy’s Point Road and walk to the end.',
+              ],
+            },
+            {
+              name: 'Whistler Cove',
+              detail: '1.5 mile / 30 min walk from the dock',
+              text: [
+                'Behind Hitty’s Café you can find an easy trail that drops you in',
+                'Whistler Cove. This Cove is just a few over from Preble, so if you feel',
+                'adventurous you could walk the beach around to the other. Beware of',
+                'poor signage though if you plan to take a new trail home.',
+              ],
+            },
+            {
+              name: 'The Back Shore',
+              detail: '1.7 mile / 35 min walk from the dock',
+              text: [
+                'The backside of the island looks like a totally different place. Big',
+                'granite boulders and huge flat black slabs. Pack a picnic and hang',
+                'out. Walk just over a mile down the Cranberry Road, turn right onto',
+                'Mink Brook Road and walk 0.25 / until you see the beach to your left.',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'Walks & Trails',
+          small: true,
+          spots: [
+            {
+              name: 'End of the Island',
+              detail: '4 mile round trip from the dock',
+              text: [
+                'The best thing to do with a day on GCI is walk to the end of the island',
+                'and back. If you want to extend this walk, just venture down any of',
+                'the paved side roads. At the end of the island there is a sign that says',
+                '“Private Property” and a beach just beyond. Hint... You can walk out',
+                'onto the beach to look around and take a picture or two.',
+              ],
+            },
+            {
+              name: 'I-95 Carnivorous Plants',
+              detail: '3 mile round trip from the dock',
+              text: [
+                'One of Ben’s favorite things is checking out the carnivorous plants',
+                'down I-95. September is the end of the blooming season for pitcher',
+                'plants, so you can check out their unique flowers! There are also',
+                'honeydews and bladderworts to be found. Looking at your map, turn',
+                'onto McSorley Road and venture down for a half mile or so, checking',
+                'out the plants on the sides of the road.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    { name: 'Acadia', sections: [{ title: 'Hikes & Trails', spots: [] }] },
+    { name: 'Northeast Harbor', sections: [{ title: 'Food', spots: [] }] },
+    { name: 'Bar Harbor', sections: [{ title: 'Food', spots: [] }] },
+  ],
+};
 
-export const otherHotels = [
-  { name: '[Hotel Name]', area: '[Neighborhood]' },
-  { name: '[Hotel Name]', area: '[Neighborhood]' },
-  { name: '[Hotel Name]', area: '[Neighborhood]' },
-];
-
-export const thingsToDo = [
-  {
-    title: 'Eat & Drink',
-    groups: [
-      { heading: 'Coffee & Breakfast', items: ['[Spot] – [why we love it]', '[Spot]'] },
-      { heading: 'Lunch', items: ['[Spot]', '[Spot]'] },
-      { heading: 'Dinner', items: ['[Spot]', '[Spot]'] },
-      { heading: 'Late Night', items: ['[Spot]'] },
-    ],
-  },
-  {
-    title: 'Get Outside',
-    groups: [
-      { heading: 'Hiking', items: ['[Trail]', '[Trail]'] },
-      { heading: 'Biking', items: ['[Route]'] },
-    ],
-  },
-  {
-    title: 'Around Town',
-    groups: [
-      { heading: 'Shopping', items: ['[Shop]', '[Shop]'] },
-      { heading: 'Explore Nearby', items: ['[Day trip]', '[Day trip]'] },
-    ],
-  },
-];
-
-export const registries = [
-  { label: 'Honeymoon Fund', url: '#' },
-  { label: '[Registry Name]', url: '#' },
-];
+// The Donations page: a photo from src/assets/donations/ with the title over
+// it, a note, then a column each for Molly, the two of us and Ben, each with
+// two organizations. An organization's `logo` is a file in src/assets/donations/
+// shown `logoHeight` units tall (the mockup's, so the columns line up); until
+// the file is added, its name stands in, in a box that tall. One with no
+// `logo` shows its name as a heading. Paragraphs are lists of lines, broken
+// where the mockup breaks them; ^carets^ raise text, as in 13^th^. A `url` of
+// '#' is still to be filled in.
+export const donations = {
+  photo: 'DroneHouse.jpg',
+  alt: 'A yellow farmhouse in a green field, seen from above.',
+  heading: 'Your Presence is the Present!',
+  kicker: 'Seriously…',
+  intro: [
+    'All we want for our wedding is to celebrate with you in our favorite place.',
+    'We also know that we have the most generous friends and family in the world. If you feel compelled,',
+    'we hope that you’ll consider donating to one of these amazing organizations in our honor.',
+  ],
+  columns: [
+    {
+      name: 'Molly',
+      intro: ['I’ve been introduced to so many', 'amazing nonprofits and initiatives', 'through work. These are two of', 'my top recommendations!'],
+      orgs: [
+        {
+          name: 'National Network of Abortion Funds',
+          logo: 'NNAF.png',
+          logoHeight: 40.6,
+          text: [
+            'As many of you know, I have been',
+            'working with Abortion Access Now',
+            'since the start of 2026. Access to',
+            'reproductive care is always at risk in',
+            'our country, especially for our most',
+            'vulnerable communities. AAN doesn’t',
+            'have a direct donation option, so',
+            'instead we route folks to donate to the',
+            'National Network of Abortion Funds to',
+            'support vital on-the-ground care.',
+            'Please consider making a donation!',
+          ],
+          url: 'https://abortionfunds.org/donate/',
+        },
+        {
+          name: 'The Farmlink Project',
+          logo: 'Farmlink.png',
+          logoHeight: 116.9,
+          text: [
+            'I was a Fellow with the Farmlink',
+            'Project in the summer of 2021, and I',
+            'have continued to support them since.',
+            'Some of you may have even donated to',
+            'my 2024 half marathon fundraiser, the',
+            'proceeds of which went to FLP.',
+            'Farmlink is working to solve multiple',
+            'problems at once: they connect farms',
+            'with surplus food that would otherwise',
+            'be thrown out to communities facing',
+            'hunger. This is a climate justice',
+            'solution that is actively making an',
+            'impact every single day!',
+          ],
+          url: 'https://www.farmlinkproject.org/',
+        },
+      ],
+    },
+    {
+      name: 'Us',
+      intro: ['For our honeymoon, we are going', 'to Australia and New Zealand.', 'In lieu of a honeymoon fund,', 'please consider these local orgs.'],
+      orgs: [
+        {
+          name: 'Fight For Our Reef',
+          logo: 'FightForOurReef.png',
+          logoHeight: 67,
+          text: [
+            'The Great Barrier Reef is the reason we',
+            'are going to Australia. It is dying.',
+            'Without substantial intervention, there',
+            'won’t be a reef to visit within our',
+            'lifetime. Fight For Our Reef, a',
+            'campaign by Australian Marine',
+            'Conservation Society, advocates for',
+            'critical policy to protect the reef. Please',
+            'consider making a donation.',
+          ],
+          url: 'https://www.fightforourreef.org.au/',
+        },
+        {
+          name: 'Māia Collective',
+          logo: 'MaiaCollective.png',
+          logoHeight: 95.1,
+          text: [
+            'The Māori are the indigenous',
+            'Polynesian people who arrived in New',
+            'Zealand in the 13^th^ century. They',
+            'remain strong stewards of the land, and',
+            'make up about 15–20% of the island’s',
+            'population. Māia is an org that',
+            'supports Māori mothers and children',
+            'through leadership development',
+            'programs, maternal wellbeing,',
+            'counseling, peer groups, and more.',
+            'They are a small, Māori women-run',
+            'organization, and we would love if you',
+            'would consider making a donation.',
+            'Please keep in mind, they are NZ-based.',
+          ],
+          url: 'https://maiacollective.org.nz/giving',
+        },
+      ],
+    },
+    {
+      name: 'Ben',
+      intro: ['I’ve been introduced to so many', 'amazing nonprofits and initiatives', 'through work. These are two of', 'my top recommendations!'],
+      orgs: [
+        {
+          name: 'Xerces Society',
+          logo: 'XercesSociety.png',
+          logoHeight: 87,
+          text: [
+            'This is Ben’s blurb because he is a bug',
+            'boy and it’s so sweet and he loves bugs',
+            'so much. But Molly is writing this',
+            'because she needed to test the spacing',
+            'so bug boy will delete it and that’s',
+            'compeletely fine.',
+          ],
+          url: 'https://xerces.org/donate',
+        },
+        {
+          name: 'Climate 2',
+          text: ['BLURB'],
+          url: '#',
+        },
+      ],
+    },
+  ],
+};
 
 // The Bridal Party page: each side is a column, couple first, paired up row by
 // row. Photos are in src/assets/bridal-party/, named <Name>1 (shown) and
@@ -199,7 +528,8 @@ export const registries = [
 // name there) to fill their blob, and `position` (e.g. 'center top') to shift
 // it in the blob, or `crop` ([left, top, width, height] as percentages) to zoom
 // in on part of it. `hover` is the second photo; it takes the same `photo`,
-// `position` and `crop`. The crops are measured from the mockups.
+// `position` and `crop`. The crops are measured from the mockups. Until a
+// photo's file is added, its blob shows a placeholder.
 // `partyBackground` is the photo that stays put behind the page as it scrolls.
 export const partyBackground = 'IMG_4496.JPG';
 
@@ -212,7 +542,7 @@ export const weddingParty = [
         photo: 'Molly1.jpg',
         crop: [0, 5.74, 100, 89.18],
         hover: { photo: 'Molly2.jpg', crop: [0, 8.39, 100, 71.34] },
-        bio: 'This is a blurb about me: Molly Meyer Kehoe. I have known Molly my whole life because I am her and she’s me. I am cool, fun, silly, and smart. I can’t wait to party at this freaking wedding woo hoooooo!',
+        bio: 'Hi! Just to kick us off, at 5 years old I knew I would marry Ben—I might be a witch, jury is out. In other news, I love news, salt water, reading, musicals, long walks, podcasts, and Christmas. See you 09/09/28 !!',
       },
       {
         name: 'Charlotte',
@@ -233,6 +563,8 @@ export const weddingParty = [
       {
         name: 'Maggie',
         role: 'Bridesmaid',
+        photo: 'Maggie1.jpg',
+        crop: [33.47, 16.66, 37, 50.94],
         hover: { photo: 'Maggie2.jpg', crop: [22.33, 24.1, 65.01, 46.36] },
         bio: '[How Maggie knows Molly.]',
       },
@@ -254,11 +586,13 @@ export const weddingParty = [
         photo: 'Ben1.jpg',
         crop: [9.77, 3.24, 76.61, 96.92],
         hover: { photo: 'Ben2.jpg', crop: [17.29, 28.88, 61.74, 44.05] },
-        bio: 'Ben loves snakes, bugs, skiing, and Molly!',
+        bio: 'Henlo… I knew we would get married on August 30, 2025 when Molly said yes after I proposed. I love snakes, bugs, skiing, and Molly!',
       },
       {
         name: 'Alex',
         role: 'Best Man',
+        photo: 'Alex1.jpg',
+        crop: [0, 18.66, 100, 71.34],
         // The mockup used an edited copy of this photo; this is its crop, mapped
         // onto the original.
         hover: { photo: 'Alex2.jpg', crop: [50.12, 35.99, 27.13, 19.32] },
@@ -273,12 +607,17 @@ export const weddingParty = [
       {
         name: 'Rowan',
         role: 'Groomsman',
+        photo: 'Rowan1.jpg',
+        crop: [0, 4.9, 100, 66.19],
         hover: { photo: 'Rowan2.jpg', crop: [18.93, 10.06, 64.39, 45.95] },
-        bio: '[How Rowan knows Ben.]',
+        bio: 'Rowan met Ben at school orientation on their very first day at the University of Wisconsin. Ben correctly identified the sex of a boll weevil that landed on his brochure; Rowan has been hooked ever since!',
       },
       {
         name: 'Joe',
         role: 'Groomsman',
+        // Joe on the right of a photo of three kids.
+        photo: 'Joe1.jpg',
+        crop: [55.37, 23.14, 44.94, 31.7],
         hover: { photo: 'Joe2.jpg', crop: [19.92, 17.73, 63.63, 45.38] },
         bio: '[How Joe knows Ben.]',
       },
@@ -313,7 +652,7 @@ export const story = {
     right: 'It’s where we grew up, made lifelong friendships, and fell in love.',
   },
   // The page below the big photo: a run of sections, one after another. Each has
-  // a colour (`theme`: plum, sky, citron, green, navy or tan), which also sets
+  // a colour (`theme`: plum, sky, citron, moss, navy or tan), which also sets
   // the colour of its photo frames, and any of, in this order:
   //   quote          lines of a quote in script, with a dotted line under it
   //   years + blurb  the heading row, years on the left and a note beside them
@@ -470,10 +809,10 @@ export const story = {
           ],
         },
       ],
-      wave: { edge: 'fern' },
+      wave: { edge: 'olive' },
     },
     {
-      theme: 'green',
+      theme: 'moss',
       years: '2024–2025',
       blurb: [
         'Molly moved into Ben’s house on August 27, 2024. With our CRV, Osito, the first',
@@ -505,9 +844,18 @@ export const story = {
       theme: 'navy',
       quote: ['“Not only do I love you for all that you are,', 'I love you because you challenge me.” –Ben'],
       years: '2025–now',
-      // One paragraph, justified, so it wraps by itself.
-      story:
-        'On **August 30, 2025**, as we were heading out for brunch to celebrate our 7-year dating anniversary, Ben put on a collared shirt. Immediately suspicious, Molly changed out of her sweatpants. Still, she was stunned when Ben got down on one knee and proposed in our partially constructed mudroom with a ring he made the day before from copper wire. Ben suggested we live in a bubble for the day, but Molly FaceTimed Katy and Jim immediately. After several more calls, we finally made it to brunch. We spent the rest of the day blackberry picking—we still have gallon bags of berries in our freezer—and then Molly made a ring for Ben too. It was the best day. Over the next few months we designed a more official ring, but Molly is still very attached to the one Ben made, which she\u00A0wears on a necklace everyday. And, before we tiled the mudroom floor, we memorialized the moment in sharpie. ♥',
+      // Justified, with the first two lines beside the years. Broken where the
+      // mockup breaks it, as the browser's copy of the font runs a little wider.
+      story: [
+        'On **August 30, 2025**, as we were heading out for brunch to celebrate our 7-year dating',
+        'anniversary, Ben put on a collared shirt. Immediately suspicious, Molly changed out of her',
+        'sweatpants. Still, she was stunned when Ben got down on one knee and proposed in our partially constructed mudroom',
+        'with a ring he made the day before from copper wire. Ben suggested we live in a bubble for the day, but Molly FaceTimed',
+        'Katy and Jim immediately. After several more calls, we finally made it to brunch. We spent the rest of the day blackberry',
+        'picking—we still have gallon bags of berries in our freezer—and then Molly made a ring for Ben too. It was the best day.',
+        'Over the next few months we designed a more official ring, but Molly is still very attached to the one Ben made, which',
+        'she wears on a necklace everyday. And, before we tiled the mudroom floor, we memorialized the moment in sharpie. ♥',
+      ],
       rows: [
         {
           caption: ['August 30, 2025:', 'Proposal day!!!'],
@@ -599,7 +947,7 @@ export const story = {
             { file: '9HeatherAlexDuncan.jpg', alt: 'Three men in suits and two women in dresses on a lawn.', crop: [0.64, 0.41, 98.93, 99.29] },
             { file: '91Buggys.jpg', alt: 'A family on a backyard swing set.', crop: [6.94, 0.41, 86.19, 99.29], wide: true },
             { file: '171SullivanMatthews.jpg', alt: 'Six people standing on a lawn by the water.', crop: [8.11, 19.85, 77.14, 77.28] },
-            { file: '118FiggyJonny2.jpg', alt: 'Four friends on a tennis court.', crop: [11.82, 19.56, 70.3, 70.58] },
+            { file: '118FiggyJonny2.jpg', alt: 'Four friends on a tennis court.', crop: [6.51, 7.74, 91.48, 91.82] },
             { file: '86Tracy.jpg', alt: 'A woman and a man in sunglasses at a restaurant table.', crop: [0.54, 0.41, 99.13, 99.29] },
           ],
         },
@@ -634,7 +982,7 @@ export const story = {
             { file: '22TedZanderRowanDuncanAlex.jpg', alt: 'A group sitting in the snow on a ski slope.', crop: [14.8, 0.41, 55.49, 99.29] },
             { file: '37AnnaMaggie.jpg', alt: 'Four friends on a deck.', crop: [0.52, 0.39, 95.66, 96.03] },
             { file: '196HeatherSmith2.jpg', alt: 'Two women smiling at a graduation, one wearing leis.', crop: [0.54, 4.61, 98.93, 90.68] },
-            { missing: 'Photo of friends and family' },
+            { file: 'FriendsWreath.jpg', alt: 'Four friends in front of a glass door hung with a Christmas wreath.', crop: [22.16, 0.41, 55.6, 99.29] },
           ],
         },
         {

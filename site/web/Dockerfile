@@ -11,7 +11,7 @@ COPY --from=private Home src/assets/home
 COPY --from=private BridalParty src/assets/bridal-party
 COPY --from=private OurStory src/assets/our-story
 COPY --from=private Logistics src/assets/logistics
-COPY --from=private Registry src/assets/registry
+COPY --from=private Donations src/assets/donations
 RUN npm run build
 
 # Runs as a non-root user; nginx.conf still listens on 80, which Docker
