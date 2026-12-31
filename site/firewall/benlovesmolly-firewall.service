@@ -1,0 +1,14 @@
+[Unit]
+Description=Keep the benlovesmolly containers off private networks
+# Loaded first, so the containers never run without it after a reboot.
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/benlovesmolly-firewall.nft
+ExecReload=/usr/sbin/nft -f /etc/benlovesmolly-firewall.nft
+ExecStop=/usr/sbin/nft delete table inet benlovesmolly
+
+[Install]
+WantedBy=multi-user.target

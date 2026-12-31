@@ -22,6 +22,16 @@ Code supporting benlovesmolly.com
 | `make test`   | Vet and test the API                                  |
 | `make psql`   | Open a Postgres shell (RSVPs are in `responses`)     |
 | `make logs`   | Tail container logs (`make logs s=cloudflared`)      |
+| `make firewall` | Install the firewall rules below (asks for sudo)   |
+| `make check-firewall` | Check the rules from inside the web container |
 | `make down`   | Stop everything                                      |
 
 Deploying needs `site/.env` with the values in `site/.env.example`.
+
+## Firewall
+
+The containers can reach the internet and each other, but not the host (SSH),
+other containers (Immich), the LAN or the tailnet. The rules are in
+`site/firewall` and load at boot, before Docker. On a new host, run
+`make firewall` before `make deploy`, then `make check-firewall`. Run
+`make firewall` again after changing the rules.

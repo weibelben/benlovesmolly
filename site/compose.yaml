@@ -98,5 +98,12 @@ services:
    - web
   restart: unless-stopped
 
+networks:
+ default:
+  driver_opts:
+   # A fixed name for the firewall rules to match; see
+   # firewall/benlovesmolly-firewall.nft.
+   com.docker.network.bridge.name: br-blm
+
 volumes:
  pgdata:
